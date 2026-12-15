@@ -24,13 +24,71 @@ h1{font-size:clamp(27px,5vw,43px);line-height:1.08;text-align:center;margin:10px
 .season-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.month-label{font-size:22px;font-weight:900;letter-spacing:-.03em}.season-label{font-size:12px;font-weight:800;color:#65788b;background:#edf2f6;border-radius:6px;padding:8px 12px}
 .progress{height:8px;background:#edf0f5;overflow:hidden;margin:0 0 18px;border:1px solid #dfe5ec}.progress>span{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#e59bb4 0 8px,#f2c0d0 8px 12px);transition:width .25s}
 .weekdays,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekdays{margin-bottom:7px}.weekdays div{text-align:center;color:#8291a0;font-size:11px;font-weight:900;padding:5px 0}
-.day{min-height:75px;border:2px solid #e8edf2;border-radius:7px;background:#ffffffb8;position:relative;padding:7px;text-align:left;color:#687387;transition:.16s;box-shadow:inset -2px -2px #dce3eb}
-.day.empty{background:transparent;border-color:transparent;box-shadow:none}.day .num{font-size:13px;font-weight:900}.day.past{background:#edf1f3b8;color:#9ba4b3}.day.current{border:2px solid #8799cf;background:#fff;box-shadow:inset -2px -2px #dce3eb,0 4px 12px #687eb92a;color:#354052;cursor:pointer}.day.future{opacity:.7}.day.current:hover{transform:translateY(-2px)}
-.day:disabled{cursor:default}.day.heart-date{border-color:#ed8eae;box-shadow:inset -2px -2px #f4c2d2}.day.heart-date.current{border:3px solid #e879a0}
-.day .avatars{display:flex;gap:0;margin-top:7px;font-size:17px;line-height:1}.day .mini-event{font-size:9px;color:#c2768d;font-weight:900;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.day .hearts{font-size:12px;letter-spacing:-2px;margin-top:3px;color:#e74767;text-shadow:1px 1px #a92145}
+
+/* Объёмные календарные даты */
+.day{
+min-height:82px;
+border:2px solid #dce5ed;
+border-radius:8px;
+background:linear-gradient(145deg,#fff 0%,#edf3f8 100%);
+position:relative;
+padding:7px;
+text-align:left;
+color:#111820;
+transition:transform .16s,box-shadow .16s,background .16s;
+box-shadow:inset 2px 2px #ffffff, inset -3px -3px #cbd6e1, 0 4px 0 #b9c7d4,0 6px 8px #34445a20;
+cursor:default;
+overflow:hidden;
+}
+.day.empty{background:transparent;border-color:transparent;box-shadow:none}
+.day .num{font-family:ui-monospace,monospace;font-size:clamp(13px,1.7vw,17px);font-weight:1000;color:#111820;position:relative;z-index:2}
+.day.past{
+transform:translateY(3px);
+background:linear-gradient(145deg,#e5ebf0,#dce5ec);
+box-shadow:inset 3px 3px 5px #aab8c7,inset -1px -1px #fff,0 1px 0 #b9c7d4;
+color:#111820;
+}
+.day.current{
+border:2px solid #8799cf;
+background:linear-gradient(145deg,#fff,#eaf0fb);
+box-shadow:inset 2px 2px #fff,inset -3px -3px #cbd6e1,0 5px 0 #8799cf,0 7px 12px #687eb92a;
+cursor:pointer;
+}
+.day.current:hover{transform:translateY(-2px);box-shadow:inset 2px 2px #fff,inset -3px -3px #cbd6e1,0 7px 0 #8799cf,0 9px 14px #687eb92a}
+.day.current:active{transform:translateY(3px);box-shadow:inset 3px 3px 6px #aab8c7,inset -1px -1px #fff,0 1px 0 #8799cf}
+.day.future{opacity:.72}
+.day:disabled{cursor:default}
+.day.heart-date{border-color:#ed8eae;box-shadow:inset 2px 2px #fff,inset -3px -3px #f4c2d2,0 4px 0 #e7a4b9,0 6px 8px #34445a20}
+.day.heart-date.current{border:3px solid #e879a0;box-shadow:inset 2px 2px #fff,inset -3px -3px #f4c2d2,0 5px 0 #d96f91,0 7px 12px #e879a044}
+.day.heart-date.past{box-shadow:inset 3px 3px 5px #d9a8b8,inset -1px -1px #fff,0 1px 0 #e7a4b9}
+.day .avatars{display:flex;align-items:end;gap:1px;margin-top:3px;position:relative;z-index:2;height:43px}
+.day .avatars svg{height:44px;width:25px;overflow:visible;image-rendering:pixelated;animation:walkBob .5s steps(2,end) infinite alternate}
+.day .avatars svg:nth-child(2){animation-delay:.15s}
+@keyframes walkBob{from{transform:translateY(1px)}to{transform:translateY(-2px)}}
+.day .mini-event{font-size:9px;color:#c2768d;font-weight:900;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;z-index:2}
+.day .hearts{font-size:12px;letter-spacing:-2px;margin-top:3px;color:#e74767;text-shadow:1px 1px #a92145;position:relative;z-index:2}
+
+/* Сезонные оформления клавиш */
+.day.winter-key{background:linear-gradient(145deg,#fff 0%,#e1f1fc 100%);border-color:#c8dfef}
+.day.spring-key{background:linear-gradient(145deg,#f5ffe9 0%,#d9edc8 100%);border-color:#b9d8a9}
+.day.summer-key{background:linear-gradient(145deg,#f3ffe5 0%,#c9e8a9 100%);border-color:#a9d18c}
+.day.autumn-key{background:linear-gradient(145deg,#fff1ce 0%,#e8c17c 100%);border-color:#d6ad66}
+.day .tile-decor{position:absolute;right:5px;top:5px;width:17px;height:17px;opacity:.8;z-index:1;pointer-events:none}
+.tile-decor i{position:absolute;display:block;width:4px;height:4px}
+.winter-key .tile-decor i{background:#9dc9e7;box-shadow:4px 0 #d1eafa,0 4px #d1eafa,8px 4px #9dc9e7,4px 8px #9dc9e7}
+.spring-key .tile-decor i{background:#6cae67;box-shadow:4px 0 #9acb79,0 4px #9acb79,8px 4px #6cae67}
+.summer-key .tile-decor i{background:#e8a7b6;box-shadow:4px 0 #f6d47c,0 4px #f6d47c,8px 4px #e8a7b6}
+.autumn-key .tile-decor i{background:#c78635;box-shadow:4px 0 #e2b34e,0 4px #e2b34e,8px 4px #c78635}
+.day .bench{position:absolute;right:5px;bottom:5px;width:20px;height:10px;border-bottom:3px solid #98704e;border-top:3px solid #98704e;z-index:1;opacity:.75}
+.day .bench:before{content:"";position:absolute;left:3px;top:3px;width:3px;height:5px;background:#98704e;box-shadow:10px 0 #98704e}
+.day .grass{position:absolute;bottom:0;left:4px;width:3px;height:6px;background:#69a75d;box-shadow:5px -3px #83bc68,10px 0 #69a75d}
+.day .flower{position:absolute;right:6px;bottom:5px;width:5px;height:5px;background:#f4c5d1;box-shadow:4px 0 #f4c5d1,-4px 0 #f4c5d1,0 -4px #f4c5d1,0 4px #f4c5d1,0 0 0 2px #e9bd57;z-index:1}
+.day .leaf{position:absolute;right:7px;bottom:6px;width:7px;height:4px;background:#d69b3c;transform:rotate(-35deg);box-shadow:5px -4px #e7b34d;z-index:1}
+.day .rain-tile{position:absolute;right:8px;top:7px;width:2px;height:8px;background:#91b7d0;transform:rotate(15deg);box-shadow:6px 5px #91b7d0;z-index:1}
+
 .controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:19px;flex-wrap:wrap}.date-now{font-size:13px;color:#758095}.next-btn{border:0;border-radius:7px;padding:13px 20px;background:#788cbd;color:white;font-weight:900;box-shadow:inset -3px -3px #596d9e,0 5px 12px #697eb83b;cursor:pointer;transition:.2s}.next-btn:hover{transform:translateY(-2px)}.next-btn:disabled{opacity:.45;cursor:default;transform:none}.hint{text-align:center;color:#8791a2;font-size:12px;margin:15px 0 0}
 .modal-backdrop{position:fixed;inset:0;background:#232d4166;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.show{display:flex}.modal{width:min(440px,100%);background:#fff;border:3px solid #e9b0c2;border-radius:15px;padding:24px;box-shadow:0 24px 70px #18233740;text-align:center}.modal-icon{font-size:38px;margin-bottom:8px}.modal h2{margin:0 0 8px;font-size:24px}.modal p{color:#707c90;line-height:1.55;margin:0 0 18px}.photo-placeholder{height:150px;border-radius:8px;background:linear-gradient(135deg,#f3e8ed,#e9eff9);display:flex;align-items:center;justify-content:center;color:#9aa3b3;font-size:13px;margin:0 0 18px;border:2px dashed #cbd2df}.modal button{border:0;border-radius:7px;padding:11px 22px;background:#8294c2;color:white;font-weight:900;cursor:pointer}
-@media(max-width:600px){.scene{padding:16px 9px 28px}.hero-people{height:125px}.hero-people svg{height:120px;width:88px}.game-card{padding:12px}.day{min-height:62px;padding:5px}.day .avatars{font-size:14px}.day .mini-event{font-size:7px}.day .hearts{font-size:10px}.weekdays,.calendar{gap:4px}.controls{align-items:stretch}.next-btn{width:100%}.date-now{text-align:center;width:100%}}
+@media(max-width:600px){.scene{padding:16px 9px 28px}.hero-people{height:125px}.hero-people svg{height:120px;width:88px}.game-card{padding:12px}.day{min-height:66px;padding:5px}.day .avatars{height:34px}.day .avatars svg{height:35px;width:20px}.day .mini-event{font-size:7px}.day .hearts{font-size:10px}.weekdays,.calendar{gap:4px}.controls{align-items:stretch}.next-btn{width:100%}.date-now{text-align:center;width:100%}}
 </style></head>
 <body><main class="scene winter" id="scene"><svg id="landscape" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"></svg><div class="weather" id="weather"></div><div class="wrap">
 <div class="topline"><div class="logo">✦ наша маленькая история</div><div class="counter" id="counter">День 1</div></div>
@@ -48,24 +106,199 @@ const seasonNames={winter:"❄️ Зима",spring:"🌱 Весна",summer:"☀
 const events={"2026-02-08":{icon:"🍪",title:"печенька орео",text:"Маленькое событие, с которого начинается ваша общая история."},"2026-06-26":{icon:"💗",title:"начало всего",text:"Половинка сердечка — начало вашей большой истории."},"2026-07-26":{icon:"❤️",title:"первый месяц",text:"Уже целый месяц вашей истории вместе!"},"2026-08-26":{icon:"❤️❤️",title:"",text:"Два сердечка — ещё один месяц вместе."},"2026-09-26":{icon:"❤️❤️❤️",title:"",text:"Три сердечка — ваша история продолжается."},"2026-10-26":{icon:"❤️❤️❤️❤️",title:"",text:"Четыре сердечка — столько тёплых воспоминаний."},"2026-11-26":{icon:"❤️❤️❤️❤️❤️",title:"",text:"Пять сердечек — всё ближе к особенной дате."},"2026-12-26":{icon:"❤️❤️❤️❤️❤️❤️",title:"люблю тебя пол года",text:"Шесть сердечек. Полгода вместе. И впереди ещё столько всего прекрасного."}};
 const start=Date.UTC(YEAR,1,1),total=Math.round((Date.UTC(YEAR,11,26)-start)/86400000)+1;let index=0,together=false;
 const $=id=>document.getElementById(id),dateAt=i=>new Date(start+i*86400000),key=d=>`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}`,fmt=d=>`${d.getUTCDate()} ${months[d.getUTCMonth()].name.toLowerCase()}`;
-function character(alina,season){let hair="#76503b",skin="#f1c5a2",shirt,pants,hat="",scarf="";
-if(season==="winter"){shirt=alina?"#b76c72":"#557da8";pants=alina?"#53647b":"#45556b";hat=`<rect x="25" y="12" width="31" height="10" fill="${alina?"#b76c72":"#557da8"}"/><rect x="29" y="7" width="23" height="8" fill="${alina?"#d28a91":"#779ac0"}"/>`;scarf=`<rect x="28" y="43" width="25" height="7" fill="${alina?"#e6c1bd":"#d4e0ec"}"/>`;}
-else if(season==="spring"){shirt=alina?"#c98291":"#6c9ac1";pants=alina?"#858b99":"#83b4d9";}
-else if(season==="summer"){shirt="#f7f5ed";pants=alina?"#242832":"#9299a3";}
-else{shirt=alina?"#b8a2a0":"#315f9b";pants=alina?"#858b99":"#252a34";}
-return `<svg viewBox="0 0 82 150" role="img" aria-label="${alina?"Алина":"Лёша"}"><ellipse cx="41" cy="145" rx="25" ry="4" fill="#435365" opacity=".22"/><rect x="28" y="20" width="28" height="27" fill="${skin}"/><rect x="25" y="16" width="34" height="9" fill="${hair}"/><rect x="23" y="23" width="7" height="19" fill="${hair}"/><rect x="53" y="23" width="7" height="17" fill="${hair}"/><rect x="32" y="30" width="4" height="4" fill="#49382f"/><rect x="47" y="30" width="4" height="4" fill="#49382f"/><rect x="37" y="39" width="9" height="3" fill="#b96e70"/>${hat}<rect x="27" y="46" width="29" height="42" fill="${shirt}"/><rect x="31" y="48" width="8" height="36" fill="#ffffff" opacity=".15"/>${scarf}<rect x="18" y="51" width="10" height="32" fill="${shirt}"/><rect x="55" y="51" width="10" height="32" fill="${shirt}"/><rect x="29" y="87" width="12" height="42" fill="${pants}"/><rect x="43" y="87" width="12" height="42" fill="${pants}"/><rect x="27" y="127" width="16" height="9" fill="#514b4c"/><rect x="42" y="127" width="16" height="9" fill="#514b4c"/><rect x="39" y="49" width="4" height="35" fill="#ffffff" opacity=".12"/></svg>`;
+
+/* Пиксельные персонажи в одежде по сезонам */
+function character(alina,season){
+let hair="#76503b",skin="#f1c5a2",shirt,pants,hat="",scarf="",outer="";
+if(season==="winter"){
+shirt=alina?"#b76c72":"#557da8";
+pants=alina?"#53647b":"#45556b";
+outer=`<rect x="25" y="45" width="32" height="43" fill="${shirt}"/><rect x="21" y="49" width="9" height="34" fill="${shirt}"/><rect x="53" y="49" width="9" height="34" fill="${shirt}"/>`;
+hat=`<rect x="24" y="12" width="35" height="10" fill="${alina?"#b76c72":"#557da8"}"/><rect x="29" y="5" width="25" height="10" fill="${alina?"#d28a91":"#779ac0"}"/><rect x="36" y="2" width="10" height="5" fill="#fff"/>`;
+scarf=`<rect x="27" y="42" width="29" height="7" fill="${alina?"#e6c1bd":"#d4e0ec"}"/><rect x="48" y="46" width="6" height="17" fill="${alina?"#e6c1bd":"#d4e0ec"}"/>`;
+}else if(season==="spring"){
+shirt=alina?"#c98291":"#6c9ac1";
+pants=alina?"#858b99":"#83b4d9";
+outer=`<rect x="26" y="45" width="30" height="43" fill="${shirt}"/><rect x="20" y="50" width="9" height="31" fill="${shirt}"/><rect x="53" y="50" width="9" height="31" fill="${shirt}"/>`;
+}else if(season==="summer"){
+shirt="#f7f5ed";
+pants=alina?"#242832":"#9299a3";
+outer=`<rect x="27" y="46" width="28" height="39" fill="${shirt}"/><rect x="20" y="50" width="9" height="25" fill="${shirt}"/><rect x="53" y="50" width="9" height="25" fill="${shirt}"/>`;
+}else{
+shirt=alina?"#b8a2a0":"#315f9b";
+pants=alina?"#858b99":"#252a34";
+outer=`<rect x="25" y="45" width="32" height="43" fill="${shirt}"/><rect x="20" y="49" width="9" height="32" fill="${shirt}"/><rect x="53" y="49" width="9" height="32" fill="${shirt}"/>`;
 }
-function landscape(season){let s=`<rect y="650" width="1200" height="250" fill="${season==="winter"?"#eef7ff":season==="spring"?"#78b77d":season==="summer"?"#65ad68":"#b77a48"}"/>`;
-function tree(x,y,kind){let trunk=`<rect x="${x+27}" y="${y+54}" width="12" height="80" fill="#76513d"/>`;if(kind==="winter")return trunk+`<rect x="${x+8}" y="${y+35}" width="50" height="14" fill="#f8fcff"/><rect x="${x+14}" y="${y+17}" width="38" height="14" fill="#f8fcff"/><rect x="${x+21}" y="${y}" width="24" height="14" fill="#f8fcff"/>`;let colors=kind==="spring"?["#75b878","#a4d28e"]:kind==="summer"?["#438d57","#72bd70","#f5d6e5"]:["#d69a43","#e5b34e","#bd7140"];return trunk+`<rect x="${x+7}" y="${y+26}" width="52" height="30" fill="${colors[0]}"/><rect x="${x+15}" y="${y+8}" width="37" height="27" fill="${colors[1]}"/>`+(kind==="summer"?`<rect x="${x+22}" y="${y+12}" width="7" height="7" fill="#fff0a8"/><rect x="${x+44}" y="${y+36}" width="6" height="6" fill="#f7c5d8"/>`:"");}
-[[-35,460],[155,530],[920,470],[1080,520],[360,580],[750,570]].forEach(([x,y],i)=>{s+=tree(x,y,season==="spring"&&i%2?"bare":season);if(season==="spring"&&i%2)s+=`<rect x="${x+27}" y="${y+54}" width="4" height="80" fill="#8d694d"/>`;});
-if(season==="summer"){s+=`<path d="M0 760 Q250 700 480 770 T950 760 T1200 740 L1200 900 L0 900Z" fill="#69b9d1"/><path d="M0 780 Q260 720 480 790 T950 780 T1200 760" fill="none" stroke="#bcecf0" stroke-width="8"/>`;for(let i=0;i<36;i++){let x=(i*97)%1180,y=735+(i*43)%145;s+=`<rect x="${x}" y="${y}" width="5" height="5" fill="${["#f4d36d","#f5a6bd","#fff0d0"][i%3]}"/>`;}}
+let hairBack=alina
+?`<rect x="20" y="16" width="12" height="51" fill="${hair}"/><rect x="52" y="16" width="12" height="51" fill="${hair}"/><rect x="24" y="55" width="9" height="14" fill="${hair}"/><rect x="52" y="55" width="9" height="14" fill="${hair}"/>`
+:`<rect x="23" y="13" width="10" height="23" fill="${hair}"/><rect x="51" y="13" width="10" height="23" fill="${hair}"/><rect x="27" y="8" width="29" height="9" fill="${hair}"/>`;
+let legs=`
+<g class="legs">
+<rect x="29" y="86" width="12" height="39" fill="${pants}"/>
+<rect x="44" y="86" width="12" height="39" fill="${pants}"/>
+<rect x="27" y="124" width="16" height="9" fill="#514b4c"/>
+<rect x="43" y="124" width="16" height="9" fill="#514b4c"/>
+</g>`;
+return `<svg viewBox="0 0 82 145" role="img" aria-label="${alina?"Алина":"Лёша"}" shape-rendering="crispEdges">
+<ellipse cx="41" cy="140" rx="25" ry="4" fill="#435365" opacity=".22"/>
+${hairBack}
+<rect x="28" y="17" width="28" height="28" fill="${skin}"/>
+<rect x="25" y="14" width="32" height="10" fill="${hair}"/>
+<rect x="24" y="22" width="6" height="18" fill="${hair}"/>
+<rect x="54" y="22" width="6" height="17" fill="${hair}"/>
+<rect x="32" y="29" width="4" height="4" fill="#49382f"/>
+<rect x="47" y="29" width="4" height="4" fill="#49382f"/>
+<rect x="37" y="38" width="9" height="3" fill="#b96e70"/>
+${hat}
+${outer}
+<rect x="30" y="48" width="7" height="35" fill="#ffffff" opacity=".13"/>
+${scarf}
+<rect x="18" y="51" width="9" height="30" fill="${shirt}"/>
+<rect x="55" y="51" width="9" height="30" fill="${shirt}"/>
+${legs}
+<rect x="39" y="49" width="4" height="34" fill="#ffffff" opacity=".1"/>
+</svg>`;
+}
+
+/* Сезонный пиксельный пейзаж */
+function landscape(season){
+let s=`<rect y="650" width="1200" height="250" fill="${season==="winter"?"#eef7ff":season==="spring"?"#78b77d":season==="summer"?"#65ad68":"#b77a48"}"/>`;
+function tree(x,y,kind){
+let trunk=`<rect x="${x+27}" y="${y+54}" width="12" height="80" fill="#76513d"/>`;
+if(kind==="winter")return trunk+`<rect x="${x+8}" y="${y+35}" width="50" height="14" fill="#f8fcff"/><rect x="${x+14}" y="${y+17}" width="38" height="14" fill="#f8fcff"/><rect x="${x+21}" y="${y}" width="24" height="14" fill="#f8fcff"/>`;
+if(kind==="bare")return trunk+`<rect x="${x+18}" y="${y+23}" width="5" height="45" fill="#76513d"/><rect x="${x+44}" y="${y+15}" width="5" height="48" fill="#76513d"/><rect x="${x+6}" y="${y+27}" width="24" height="5" fill="#76513d"/><rect x="${x+40}" y="${y+20}" width="24" height="5" fill="#76513d"/>`;
+let colors=kind==="spring"?["#75b878","#a4d28e"]:kind==="summer"?["#438d57","#72bd70"]:["#d69a43","#e5b34e"];
+return trunk+`<rect x="${x+7}" y="${y+26}" width="52" height="30" fill="${colors[0]}"/><rect x="${x+15}" y="${y+8}" width="37" height="27" fill="${colors[1]}"/>`+
+(kind==="summer"?`<rect x="${x+22}" y="${y+12}" width="7" height="7" fill="#fff0a8"/><rect x="${x+44}" y="${y+36}" width="6" height="6" fill="#f7c5d8"/><rect x="${x+12}" y="${y+39}" width="6" height="6" fill="#f7c5d8"/>`:
+kind==="autumn"?`<rect x="${x+12}" y="${y+18}" width="6" height="6" fill="#f1c66c"/><rect x="${x+45}" y="${y+32}" width="6" height="6" fill="#c87c35"/>`:"");
+}
+[[-35,460],[155,530],[920,470],[1080,520],[360,580],[750,570]].forEach(([x,y],i)=>{
+let kind=season==="spring"&&i%2?"bare":season;
+s+=tree(x,y,kind);
+});
+if(season==="spring"){
+for(let i=0;i<35;i++){
+let x=(i*83)%1180,y=700+(i*29)%170;
+s+=`<rect x="${x}" y="${y}" width="5" height="7" fill="${i%2?"#8bc36f":"#b4d98a"}"/>`;
+}
+}
+if(season==="summer"){
+s+=`<path d="M0 760 Q250 700 480 770 T950 760 T1200 740 L1200 900 L0 900Z" fill="#69b9d1"/><path d="M0 780 Q260 720 480 790 T950 780 T1200 760" fill="none" stroke="#bcecf0" stroke-width="8"/>`;
+for(let i=0;i<50;i++){
+let x=(i*97)%1180,y=735+(i*43)%145;
+s+=`<rect x="${x}" y="${y}" width="5" height="5" fill="${["#f4d36d","#f5a6bd","#fff0d0"][i%3]}"/>`;
+}
+}
 if(season==="winter")s+=`<path d="M0 690 Q220 650 430 695 T850 685 T1200 700 L1200 900 L0 900Z" fill="#f7fbff"/>`;
-return s;}
-function weather(season){let w=$("weather");w.innerHTML="";if(season!=="winter"&&season!=="autumn")return;for(let i=0;i<55;i++){let el=document.createElement("i");el.className=season==="winter"?"flake":"raindrop";el.style.left=(i*37%100)+"%";el.style.animationDuration=(season==="winter"?5:1.5)+(i%7)*.55+"s";el.style.animationDelay=-(i%13)*.6+"s";w.append(el);}}
-function event(k){let e=events[k];if(!e)return;$("modalIcon").textContent=e.icon;$("modalTitle").textContent=e.title;$("modalTitle").style.display=e.title?"block":"none";$("modalText").textContent=e.text;$("modalBackdrop").classList.add("show");}
-function render(){let now=dateAt(index),m=now.getUTCMonth(),season=months[m].season,kNow=key(now);$("scene").className=`scene ${season}`;$("landscape").innerHTML=landscape(season);weather(season);$("heroPeople").innerHTML=character(true,season)+(together?character(false,season):"");$("monthLabel").textContent=months[m].name+" "+YEAR;$("seasonLabel").textContent=seasonNames[season];$("counter").textContent=`День ${index+1} из ${total}`;$("progressBar").style.width=(index+1)/total*100+"%";$("dateNow").textContent="Сейчас: "+fmt(now);$("nextBtn").disabled=index>=total-1;$("nextBtn").textContent=index>=total-1?"Вы дошли до финала ❤️":"Следующий день →";
-let cal=$("calendar");cal.innerHTML="";let offset=(new Date(Date.UTC(YEAR,m,1)).getUTCDay()+6)%7;for(let i=0;i<offset;i++){let b=document.createElement("div");b.className="day empty";cal.append(b);}
-for(let n=1;n<=months[m].days;n++){let d=new Date(Date.UTC(YEAR,m,n)),k=key(d),di=Math.round((Date.UTC(YEAR,m,n)-start)/86400000),cell=document.createElement("button");cell.type="button";cell.className="day";if(di<index)cell.classList.add("past");else if(di===index)cell.classList.add("current");else cell.classList.add("future");if(m>=5&&n===26)cell.classList.add("heart-date");cell.disabled=di!==index;let content=`<div class="num">${n}</div>`;if(di===index)content+=`<div class="avatars">${together?"👩🏻‍🦰👨🏻‍🦱":"👩🏻‍🦰"}</div>`;if(m>=5&&n===26){let count=m-4;content+=`<div class="hearts">${m===5?"♥½":"♥".repeat(count)}</div>`;}if(events[k])content+=`<div class="mini-event">${events[k].title||"♥"}</div>`;cell.innerHTML=content;cell.addEventListener("click",()=>event(k));cal.append(cell);}}
-$("nextBtn").addEventListener("click",()=>{if(index>=total-1)return;index++;let k=key(dateAt(index));if(k==="2026-02-08")together=true;render();if(events[k])event(k);});$("closeModal").addEventListener("click",()=>$("modalBackdrop").classList.remove("show"));$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))$("modalBackdrop").classList.remove("show");});render();
+if(season==="autumn"){
+for(let i=0;i<25;i++){
+let x=(i*113)%1180,y=680+(i*31)%190;
+s+=`<rect x="${x}" y="${y}" width="7" height="4" fill="${i%2?"#e0ad4d":"#bf783b"}"/>`;
+}
+}
+return s;
+}
+function weather(season){
+let w=$("weather");w.innerHTML="";
+if(season!=="winter"&&season!=="autumn")return;
+for(let i=0;i<55;i++){
+let el=document.createElement("i");
+el.className=season==="winter"?"flake":"raindrop";
+el.style.left=(i*37%100)+"%";
+el.style.animationDuration=(season==="winter"?5:1.5)+(i%7)*.55+"s";
+el.style.animationDelay=-(i%13)*.6+"s";
+w.append(el);
+}
+}
+function event(k){
+let e=events[k];if(!e)return;
+$("modalIcon").textContent=e.icon;
+$("modalTitle").textContent=e.title;
+$("modalTitle").style.display=e.title?"block":"none";
+$("modalText").textContent=e.text;
+$("modalBackdrop").classList.add("show");
+}
+
+/* Декорации календарных клавиш */
+const springBenches=new Set(["2026-03-08","2026-03-21","2026-04-12","2026-04-25","2026-05-09"]);
+function tileDecoration(season,k,n){
+let decor="";
+if(season==="winter"){
+decor=`<span class="tile-decor"><i></i></span>`;
+}else if(season==="spring"){
+if(n%3!==0)decor+=`<span class="grass"></span>`;
+if(springBenches.has(k))decor+=`<span class="bench"></span>`;
+if(n%4===0)decor+=`<span class="flower"></span>`;
+if(n%5===0)decor+=`<span class="tile-decor"><i></i></span>`;
+}else if(season==="summer"){
+if((n*7)%11!==0)decor+=`<span class="flower"></span>`;
+if(n%4===0)decor+=`<span class="grass"></span>`;
+if(n%7===0)decor+=`<span class="tile-decor"><i></i></span>`;
+}else{
+if(n%2===0)decor+=`<span class="leaf"></span>`;
+if(n%3===0)decor+=`<span class="rain-tile"></span>`;
+if(n%5===0)decor+=`<span class="tile-decor"><i></i></span>`;
+}
+return decor;
+}
+
+function render(){
+let now=dateAt(index),m=now.getUTCMonth(),season=months[m].season,kNow=key(now);
+$("scene").className=`scene ${season}`;
+$("landscape").innerHTML=landscape(season);
+weather(season);
+$("heroPeople").innerHTML=character(true,season)+(together?character(false,season):"");
+$("monthLabel").textContent=months[m].name+" "+YEAR;
+$("seasonLabel").textContent=seasonNames[season];
+$("counter").textContent=`День ${index+1} из ${total}`;
+$("progressBar").style.width=(index+1)/total*100+"%";
+$("dateNow").textContent="Сейчас: "+fmt(now);
+$("nextBtn").disabled=index>=total-1;
+$("nextBtn").textContent=index>=total-1?"Вы дошли до финала ❤️":"Следующий день →";
+let cal=$("calendar");cal.innerHTML="";
+let offset=(new Date(Date.UTC(YEAR,m,1)).getUTCDay()+6)%7;
+for(let i=0;i<offset;i++){
+let b=document.createElement("div");b.className="day empty";cal.append(b);
+}
+for(let n=1;n<=months[m].days;n++){
+let d=new Date(Date.UTC(YEAR,m,n)),k=key(d),di=Math.round((Date.UTC(YEAR,m,n)-start)/86400000),cell=document.createElement("button");
+cell.type="button";
+cell.className="day";
+if(season==="winter")cell.classList.add("winter-key");
+if(season==="spring")cell.classList.add("spring-key");
+if(season==="summer")cell.classList.add("summer-key");
+if(season==="autumn")cell.classList.add("autumn-key");
+if(di<index)cell.classList.add("past");
+else if(di===index)cell.classList.add("current");
+else cell.classList.add("future");
+if(m>=5&&n===26)cell.classList.add("heart-date");
+cell.disabled=di!==index;
+let content=tileDecoration(season,k,n)+`<div class="num">${n}</div>`;
+if(di===index){
+content+=`<div class="avatars">${character(true,season)}${together?character(false,season):""}</div>`;
+}
+if(m>=5&&n===26){
+let count=m-4;
+content+=`<div class="hearts">${m===5?"♥½":"♥".repeat(count)}</div>`;
+}
+if(events[k])content+=`<div class="mini-event">${events[k].title||"♥"}</div>`;
+cell.innerHTML=content;
+cell.addEventListener("click",()=>event(k));
+cal.append(cell);
+}
+}
+$("nextBtn").addEventListener("click",()=>{
+if(index>=total-1)return;
+index++;
+let k=key(dateAt(index));
+if(k==="2026-02-08")together=true;
+render();
+if(events[k])event(k);
+});
+$("closeModal").addEventListener("click",()=>$("modalBackdrop").classList.remove("show"));
+$("modalBackdrop").addEventListener("click",e=>{
+if(e.target===$("modalBackdrop"))$("modalBackdrop").classList.remove("show");
+});
+render();
 });
 </script></body></html>
