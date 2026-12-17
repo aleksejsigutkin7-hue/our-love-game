@@ -6,231 +6,761 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e9f1fb">
 <title>Наша маленькая история ❤️</title>
+
 <style>
-:root{--ink:#354052;--paper:rgba(255,255,255,.94);--shadow:0 18px 50px #2b3a561f}
+:root{
+  --ink:#354052;
+  --paper:rgba(255,255,255,.94);
+  --shadow:0 18px 50px #2b3a561f;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
-.scene{min-height:100vh;padding:25px 16px 42px;position:relative;overflow:hidden;isolation:isolate;transition:background .5s}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;
+  color:var(--ink);
+}
+.scene{
+  min-height:100vh;
+  padding:25px 16px 42px;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  transition:background .5s;
+}
 .scene.winter{background:linear-gradient(#9fc7e8 0%,#d9eafa 57%,#f4f9ff 100%)}
 .scene.spring{background:linear-gradient(#a9d8b8 0%,#d8edcf 58%,#f5f7df 100%)}
 .scene.summer{background:linear-gradient(#83d1e4 0%,#c9edc3 58%,#f4e9a9 100%)}
 .scene.autumn{background:linear-gradient(#d49b69 0%,#edc69a 55%,#f5e1c4 100%)}
-#landscape{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;image-rendering:pixelated}
-.weather{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.flake,.raindrop{position:absolute;top:-20px;animation:fall linear infinite;image-rendering:pixelated}
-.flake{width:7px;height:7px;background:#fff;box-shadow:2px 2px #c7dff2}
-.raindrop{width:2px;height:13px;background:#91b7d0;transform:rotate(15deg)}
+
+#landscape{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+  image-rendering:pixelated;
+}
+.weather{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.flake,.raindrop{
+  position:absolute;
+  top:-20px;
+  animation:fall linear infinite;
+  image-rendering:pixelated;
+}
+.flake{
+  width:7px;
+  height:7px;
+  background:#fff;
+  box-shadow:2px 2px #c7dff2;
+}
+.raindrop{
+  width:2px;
+  height:13px;
+  background:#91b7d0;
+  transform:rotate(15deg);
+}
 @keyframes fall{to{transform:translate3d(35px,110vh,0)}}
-.wrap{max-width:1050px;margin:auto;position:relative;z-index:1}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.logo{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#52677b;font-weight:900}
-.counter{font-size:13px;color:#52677b;background:#ffffffa8;padding:9px 13px;border-radius:99px}
-h1{font-size:clamp(27px,5vw,43px);line-height:1.08;text-align:center;margin:10px 0 7px;letter-spacing:-.04em;text-shadow:0 2px #ffffff80}
-.subtitle{text-align:center;color:#566b7d;margin:0 auto 10px;max-width:580px;font-size:14px;line-height:1.5}
-.hero-people{height:160px;display:flex;align-items:end;justify-content:center;gap:12px;margin:-2px auto 13px;filter:drop-shadow(0 8px 4px #34445a20)}
-.hero-people svg{height:155px;width:110px;overflow:visible;image-rendering:pixelated}
-.game-card{background:var(--paper);border:2px solid #ffffffd9;border-radius:21px;box-shadow:var(--shadow);padding:clamp(14px,3vw,26px);backdrop-filter:blur(8px)}
-.season-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
-.month-label{font-size:22px;font-weight:900;letter-spacing:-.03em}
-.season-label{font-size:12px;font-weight:800;color:#65788b;background:#edf2f6;border-radius:6px;padding:8px 12px}
-.progress{height:8px;background:#edf0f5;overflow:hidden;margin:0 0 20px;border:1px solid #dfe5ec}
-.progress>span{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#e59bb4 0 8px,#f2c0d0 8px 12px);transition:width .25s}
+
+.wrap{
+  max-width:1050px;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+.topline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:12px;
+}
+.logo{
+  font-size:12px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:#52677b;
+  font-weight:900;
+}
+.counter{
+  font-size:13px;
+  color:#52677b;
+  background:#ffffffa8;
+  padding:9px 13px;
+  border-radius:99px;
+}
+h1{
+  font-size:clamp(27px,5vw,43px);
+  line-height:1.08;
+  text-align:center;
+  margin:10px 0 7px;
+  letter-spacing:-.04em;
+  text-shadow:0 2px #ffffff80;
+}
+.subtitle{
+  text-align:center;
+  color:#566b7d;
+  margin:0 auto 10px;
+  max-width:580px;
+  font-size:14px;
+  line-height:1.5;
+}
+
+/* Персонажи */
+.hero-people{
+  height:165px;
+  display:flex;
+  align-items:end;
+  justify-content:center;
+  gap:12px;
+  margin:-2px auto 13px;
+  filter:drop-shadow(0 8px 4px #34445a20);
+}
+.hero-people svg{
+  height:155px;
+  width:90px;
+  overflow:visible;
+  image-rendering:pixelated;
+}
+.sprite{
+  shape-rendering:crispEdges;
+  image-rendering:pixelated;
+}
+.sprite .leg-left,
+.sprite .leg-right{
+  transform-box:fill-box;
+  transform-origin:top center;
+  animation:walkLeg .55s steps(2,end) infinite alternate;
+}
+.sprite .leg-right{animation-delay:-.275s}
+.sprite .arm-left,
+.sprite .arm-right{
+  transform-box:fill-box;
+  transform-origin:top center;
+  animation:walkArm .55s steps(2,end) infinite alternate;
+}
+.sprite .arm-right{animation-delay:-.275s}
+@keyframes walkLeg{
+  from{transform:rotate(-12deg)}
+  to{transform:rotate(12deg)}
+}
+@keyframes walkArm{
+  from{transform:rotate(10deg)}
+  to{transform:rotate(-10deg)}
+}
+.hero-people svg{
+  animation:characterBob .55s steps(2,end) infinite;
+}
+@keyframes characterBob{
+  from{transform:translateY(0)}
+  to{transform:translateY(-2px)}
+}
+
+.game-card{
+  background:var(--paper);
+  border:2px solid #ffffffd9;
+  border-radius:21px;
+  box-shadow:var(--shadow);
+  padding:clamp(14px,3vw,26px);
+  backdrop-filter:blur(8px);
+}
+.season-line{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:17px;
+}
+.month-label{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:-.03em;
+}
+.season-label{
+  font-size:12px;
+  font-weight:800;
+  color:#65788b;
+  background:#edf2f6;
+  border-radius:6px;
+  padding:8px 12px;
+}
+.progress{
+  height:8px;
+  background:#edf0f5;
+  overflow:hidden;
+  margin:0 0 20px;
+  border:1px solid #dfe5ec;
+}
+.progress>span{
+  display:block;
+  height:100%;
+  width:0;
+  background:repeating-linear-gradient(90deg,#e59bb4 0 8px,#f2c0d0 8px 12px);
+  transition:width .25s;
+}
 
 /* Настольный календарь */
-.calendar-book{position:relative;margin-top:31px;padding:27px 13px 15px;background:#fffdf8;border:3px solid #353535;border-radius:5px;box-shadow:7px 8px 0 #00000020}
-.calendar-book:before{content:"";position:absolute;top:15px;left:0;right:0;height:3px;background:#d7d0c4}
-.spirals{position:absolute;top:-23px;left:4%;right:4%;display:flex;justify-content:space-around;z-index:2;pointer-events:none}
-.spirals i{display:block;width:13px;height:36px;border:4px solid #4d4d4d;border-radius:8px;background:linear-gradient(90deg,#999,#eee,#888);box-shadow:1px 1px 0 #333}
-.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calendar-book{
+  position:relative;
+  margin-top:31px;
+  padding:27px 13px 15px;
+  background:#fffdf8;
+  border:3px solid #353535;
+  border-radius:5px;
+  box-shadow:7px 8px 0 #00000020;
+}
+.calendar-book:before{
+  content:"";
+  position:absolute;
+  top:15px;
+  left:0;
+  right:0;
+  height:3px;
+  background:#d7d0c4;
+}
+.spirals{
+  position:absolute;
+  top:-23px;
+  left:4%;
+  right:4%;
+  display:flex;
+  justify-content:space-around;
+  z-index:2;
+  pointer-events:none;
+}
+.spirals i{
+  display:block;
+  width:13px;
+  height:36px;
+  border:4px solid #4d4d4d;
+  border-radius:8px;
+  background:linear-gradient(90deg,#999,#eee,#888);
+  box-shadow:1px 1px 0 #333;
+}
+.weekdays,.calendar{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:6px;
+}
 .weekdays{margin-bottom:7px}
-.weekdays div{text-align:center;color:#8291a0;font-size:11px;font-weight:900;padding:5px 0}
-.day{min-height:75px;border:2px solid #d8d5ce;border-radius:3px;background:#fffdf7;position:relative;padding:7px;text-align:left;color:#687387;transition:.16s;box-shadow:inset -2px -2px #e4e0d8,0 3px 0 #c9c4ba}
-.day.empty{background:transparent;border-color:transparent;box-shadow:none}
-.day .num{font-size:16px;font-weight:950;color:#171717}
-.day.past{background:#e8e8e3;color:#9ba4b3;box-shadow:inset 0 0 0 2px #d3d1c9,0 2px 0 #bdbab1}
+.weekdays div{
+  text-align:center;
+  color:#8291a0;
+  font-size:11px;
+  font-weight:900;
+  padding:5px 0;
+}
+.day{
+  min-width:0;
+  min-height:88px;
+  border:2px solid #d8d5ce;
+  border-radius:3px;
+  background:#fffdf7;
+  position:relative;
+  padding:6px;
+  text-align:left;
+  color:#687387;
+  transition:.16s;
+  box-shadow:inset -2px -2px #e4e0d8,0 3px 0 #c9c4ba;
+  overflow:hidden;
+}
+.day.empty{
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+.day .num{
+  font-size:16px;
+  font-weight:950;
+  color:#171717;
+  position:relative;
+  z-index:1;
+}
+.day.past{
+  background:#e8e8e3;
+  color:#9ba4b3;
+  transform:translateY(3px);
+  box-shadow:inset 3px 3px 5px #aaa99f,0 0 0 #bdbab1;
+}
 .day.past .num{color:#777}
-.day.current{border:3px solid #111;background:#fff;box-shadow:inset 0 0 0 1px #fff,0 3px 0 #111;color:#171717;cursor:pointer;z-index:1}
+.day.current{
+  border:3px solid #111;
+  background:#fff;
+  box-shadow:inset 0 0 0 1px #fff,0 3px 0 #111;
+  color:#171717;
+  cursor:pointer;
+  z-index:1;
+}
 .day.current:hover{transform:translateY(-2px)}
 .day.future{opacity:.72}
 .day:disabled{cursor:default}
 .day.heart-date{border-color:#ed8eae}
-.day.heart-date.current{border:3px solid #111;outline:2px solid #ed8eae;outline-offset:1px}
-.day .avatars{display:flex;gap:0;margin-top:7px;font-size:17px;line-height:1}
-.day .mini-event{font-size:9px;color:#d62845;font-weight:950;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.day .hearts{font-size:12px;letter-spacing:-2px;margin-top:3px;color:#e74767;text-shadow:1px 1px #a92145}
-.day .event-heart{position:absolute;right:5px;top:4px;color:#e32643;font-size:14px;text-shadow:1px 1px #8c1d32}
-.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:19px;flex-wrap:wrap}
+.day.heart-date.current{
+  border:3px solid #111;
+  outline:2px solid #ed8eae;
+  outline-offset:1px;
+}
+
+/* Миниатюрные объёмные персонажи */
+.day .avatars{
+  display:flex;
+  align-items:end;
+  justify-content:center;
+  gap:0;
+  height:51px;
+  margin-top:0;
+  position:absolute;
+  bottom:1px;
+  left:0;
+  right:0;
+  pointer-events:none;
+}
+.day .avatars svg{
+  width:27px;
+  height:48px;
+  flex:none;
+  overflow:visible;
+}
+.day .mini-event{
+  position:absolute;
+  left:4px;
+  right:4px;
+  bottom:3px;
+  font-size:9px;
+  color:#d62845;
+  font-weight:950;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  z-index:2;
+  text-shadow:0 1px #fff;
+}
+.day .hearts{
+  font-size:12px;
+  letter-spacing:-2px;
+  margin-top:3px;
+  color:#e74767;
+  text-shadow:1px 1px #a92145;
+}
+.day .event-heart{
+  position:absolute;
+  right:5px;
+  top:4px;
+  color:#e32643;
+  font-size:14px;
+  text-shadow:1px 1px #8c1d32;
+  z-index:2;
+}
+
+/* Навигация */
+.controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:19px;
+  flex-wrap:wrap;
+}
 .date-now{font-size:13px;color:#758095}
 .nav-buttons{display:flex;gap:9px}
-.nav-btn{border:0;border-radius:6px;padding:13px 18px;background:#788cbd;color:white;font-weight:900;box-shadow:inset -3px -3px #596d9e,0 5px 12px #697eb83b;cursor:pointer;transition:.2s}
+.nav-btn{
+  border:0;
+  border-radius:6px;
+  padding:13px 18px;
+  background:#788cbd;
+  color:white;
+  font-weight:900;
+  box-shadow:inset -3px -3px #596d9e,0 5px 12px #697eb83b;
+  cursor:pointer;
+  transition:.2s;
+}
 .nav-btn:hover{transform:translateY(-2px)}
 .nav-btn:disabled{opacity:.4;cursor:default;transform:none}
-.hint{text-align:center;color:#8791a2;font-size:12px;margin:15px 0 0}
-.modal-backdrop{position:fixed;inset:0;background:#232d4166;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.hint{
+  text-align:center;
+  color:#8791a2;
+  font-size:12px;
+  margin:15px 0 0;
+}
+
+/* Окно воспоминания */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:#232d4180;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:5;
+  overflow-y:auto;
+}
 .modal-backdrop.show{display:flex}
-.modal{width:min(440px,100%);background:#fff;border:3px solid #e9b0c2;border-radius:15px;padding:24px;box-shadow:0 24px 70px #18233740;text-align:center}
-.modal-icon{font-size:38px;margin-bottom:8px}
-.modal h2{margin:0 0 8px;font-size:22px;color:#d62845}
-.modal p{color:#d62845;font-weight:700;line-height:1.55;margin:0 0 18px}
-.photo-placeholder{height:180px;border-radius:8px;background:linear-gradient(135deg,#f3e8ed,#e9eff9);display:flex;align-items:center;justify-content:center;color:#9aa3b3;font-size:13px;margin:0 0 18px;border:2px dashed #cbd2df}
-.modal button{border:0;border-radius:7px;padding:11px 22px;background:#8294c2;color:white;font-weight:900;cursor:pointer}
+.modal{
+  width:min(650px,100%);
+  max-height:92vh;
+  overflow-y:auto;
+  background:#fff;
+  border:3px solid #e9b0c2;
+  border-radius:15px;
+  padding:24px;
+  box-shadow:0 24px 70px #18233740;
+  text-align:center;
+  margin:auto;
+}
+.modal-icon{font-size:34px;margin-bottom:8px}
+.modal h2{
+  margin:0 0 12px;
+  font-size:22px;
+  color:#d62845;
+}
+.modal p{
+  color:#d62845;
+  font-weight:700;
+  line-height:1.55;
+  margin:0 0 18px;
+  white-space:pre-wrap;
+}
+.media-gallery{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin:14px 0 20px;
+}
+.media-gallery:empty{display:none}
+.media-gallery img{
+  display:block;
+  max-width:100%;
+  max-height:420px;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  margin:0 auto;
+  border-radius:9px;
+  box-shadow:0 3px 14px #25334a20;
+}
+.media-gallery video{
+  display:block;
+  width:100%;
+  max-height:420px;
+  background:#171717;
+  border-radius:9px;
+}
+.media-error{
+  color:#a14d62;
+  background:#fff0f4;
+  border-radius:8px;
+  padding:12px;
+  font-size:13px;
+}
+.modal button{
+  border:0;
+  border-radius:7px;
+  padding:11px 22px;
+  background:#8294c2;
+  color:white;
+  font-weight:900;
+  cursor:pointer;
+}
+.modal button:hover{background:#7184b6}
+
 @media(max-width:600px){
-.scene{padding:16px 9px 28px}
-.hero-people{height:125px}
-.hero-people svg{height:120px;width:88px}
-.game-card{padding:12px}
-.calendar-book{padding:24px 6px 10px;margin-top:27px}
-.day{min-height:62px;padding:5px}
-.day .num{font-size:14px}
-.day .avatars{font-size:14px}
-.day .mini-event{font-size:7px}
-.day .hearts{font-size:10px}
-.day .event-heart{font-size:11px}
-.weekdays,.calendar{gap:4px}
-.controls{align-items:stretch}
-.nav-buttons{width:100%}
-.nav-btn{flex:1;padding:12px 7px;font-size:12px}
-.date-now{text-align:center;width:100%}
+  .scene{padding:16px 9px 28px}
+  .hero-people{height:130px}
+  .hero-people svg{height:125px;width:75px}
+  .game-card{padding:12px}
+  .calendar-book{padding:24px 6px 10px;margin-top:27px}
+  .day{min-height:75px;padding:4px}
+  .day .num{font-size:14px}
+  .day .avatars{height:43px}
+  .day .avatars svg{width:22px;height:40px}
+  .day .mini-event{font-size:7px}
+  .day .hearts{font-size:10px}
+  .day .event-heart{font-size:11px}
+  .weekdays,.calendar{gap:4px}
+  .controls{align-items:stretch}
+  .nav-buttons{width:100%}
+  .nav-btn{flex:1;padding:12px 7px;font-size:12px}
+  .date-now{text-align:center;width:100%}
+  .modal{padding:18px}
 }
 </style>
 </head>
+
 <body>
 <main class="scene winter" id="scene">
-<svg id="landscape" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"></svg>
-<div class="weather" id="weather"></div>
-<div class="wrap">
-<div class="topline">
-<div class="logo">✦ наша маленькая история</div>
-<div class="counter" id="counter">День 1</div>
-</div>
-<h1>Путешествие Лёши и Алины</h1>
-<p class="subtitle">Каждая дата — ещё один маленький шаг по вашей общей истории. ❤️</p>
-<div class="hero-people" id="heroPeople"></div>
-<section class="game-card">
-<div class="season-line">
-<div class="month-label" id="monthLabel">Февраль 2026</div>
-<div class="season-label" id="seasonLabel">❄️ Зима</div>
-</div>
-<div class="progress"><span id="progressBar"></span></div>
+  <svg id="landscape" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="weather" id="weather"></div>
 
-<div class="calendar-book">
-<div class="spirals" aria-hidden="true">
-<i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-</div>
-<div class="weekdays">
-<div>ПН</div><div>ВТ</div><div>СР</div><div>ЧТ</div><div>ПТ</div><div>СБ</div><div>ВС</div>
-</div>
-<div class="calendar" id="calendar"></div>
-</div>
+  <div class="wrap">
+    <div class="topline">
+      <div class="logo">✦ наша маленькая история</div>
+      <div class="counter" id="counter">День 1</div>
+    </div>
 
-<div class="controls">
-<div class="date-now" id="dateNow">Сейчас: 1 февраля</div>
-<div class="nav-buttons">
-<button class="nav-btn" id="prevBtn">← Назад</button>
-<button class="nav-btn" id="nextBtn">Вперёд →</button>
-</div>
-</div>
-<p class="hint">Путешествуй по дням вашей истории — вперёд и назад ❤️</p>
-</section>
-<div style="text-align:center;color:#6d7f8e;font-size:11px;margin-top:16px">Сделано с любовью ❤️</div>
-</div>
+    <h1>Путешествие Лёши и Алины</h1>
+    <p class="subtitle">Каждая дата — ещё один маленький шаг по вашей общей истории. ❤️</p>
+
+    <div class="hero-people" id="heroPeople"></div>
+
+    <section class="game-card">
+      <div class="season-line">
+        <div class="month-label" id="monthLabel">Февраль 2026</div>
+        <div class="season-label" id="seasonLabel">❄️ Зима</div>
+      </div>
+
+      <div class="progress"><span id="progressBar"></span></div>
+
+      <div class="calendar-book">
+        <div class="spirals" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="weekdays">
+          <div>ПН</div><div>ВТ</div><div>СР</div>
+          <div>ЧТ</div><div>ПТ</div><div>СБ</div><div>ВС</div>
+        </div>
+
+        <div class="calendar" id="calendar"></div>
+      </div>
+
+      <div class="controls">
+        <div class="date-now" id="dateNow">Сейчас: 1 февраля</div>
+        <div class="nav-buttons">
+          <button class="nav-btn" id="prevBtn">← Назад</button>
+          <button class="nav-btn" id="nextBtn">Вперёд →</button>
+        </div>
+      </div>
+
+      <p class="hint">Путешествуй по дням вашей истории — вперёд и назад ❤️</p>
+    </section>
+
+    <div style="text-align:center;color:#6d7f8e;font-size:11px;margin-top:16px">
+      Сделано с любовью ❤️
+    </div>
+  </div>
 </main>
 
+<!-- Окно воспоминания -->
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-<div class="modal">
-<div class="modal-icon" id="modalIcon">💗</div>
-<h2 id="modalTitle">Воспоминание</h2>
-<p id="modalText"></p>
-<div class="photo-placeholder" id="photoPlaceholder">Здесь будет ваша фотография</div>
-<button id="closeModal">Продолжить ❤️</button>
-</div>
+  <div class="modal">
+    <div class="modal-icon" id="modalIcon">💗</div>
+    <h2 id="modalTitle">Воспоминание</h2>
+    <p id="modalText"></p>
+    <div class="media-gallery" id="mediaGallery"></div>
+    <button id="closeModal">Продолжить ❤️</button>
+  </div>
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
+
 const YEAR=2026;
+
 const months=[
-{name:"Январь",days:31,season:"winter"},
-{name:"Февраль",days:28,season:"winter"},
-{name:"Март",days:31,season:"spring"},
-{name:"Апрель",days:30,season:"spring"},
-{name:"Май",days:31,season:"spring"},
-{name:"Июнь",days:30,season:"summer"},
-{name:"Июль",days:31,season:"summer"},
-{name:"Август",days:31,season:"summer"},
-{name:"Сентябрь",days:30,season:"autumn"},
-{name:"Октябрь",days:31,season:"autumn"},
-{name:"Ноябрь",days:30,season:"autumn"},
-{name:"Декабрь",days:31,season:"winter"}
+  {name:"Январь",days:31,season:"winter"},
+  {name:"Февраль",days:28,season:"winter"},
+  {name:"Март",days:31,season:"spring"},
+  {name:"Апрель",days:30,season:"spring"},
+  {name:"Май",days:31,season:"spring"},
+  {name:"Июнь",days:30,season:"summer"},
+  {name:"Июль",days:31,season:"summer"},
+  {name:"Август",days:31,season:"summer"},
+  {name:"Сентябрь",days:30,season:"autumn"},
+  {name:"Октябрь",days:31,season:"autumn"},
+  {name:"Ноябрь",days:30,season:"autumn"},
+  {name:"Декабрь",days:31,season:"winter"}
 ];
 
-const seasonNames={winter:"❄️ Зима",spring:"🌱 Весна",summer:"☀️ Лето",autumn:"🍂 Осень"};
+const seasonNames={
+  winter:"❄️ Зима",
+  spring:"🌱 Весна",
+  summer:"☀️ Лето",
+  autumn:"🍂 Осень"
+};
 
 /*
-  photo:true  — показывать место под фотографию
-  photo:false — не показывать плашку фотографии
-  heart:true  — добавить красное сердечко (отметка 100)
+  ДОБАВЛЕНИЕ ФОТО И ВИДЕО:
+
+  images: ["images/название.jpg"]
+  videos: ["videos/название.mp4"]
+
+  Можно добавить несколько файлов.
+  Если фотографий или видео нет — просто не указывай соответствующее поле.
 */
+
 const events={
-"2026-02-08":{text:"В эту знаменательную дату мы с тобой познакомились",icon:"🍪"},
-"2026-02-16":{text:"Первая фотка присланная тобой"},
-"2026-02-18":{text:"Смешная фотка в шлеме, ты мой мини-рыцарь",heart:true},
-"2026-02-19":{text:"Переход на основу не заставил себя долго ждать"},
-"2026-02-23":{text:"А тут мы с тобой впервые созвонились и играли в бравл старс, по совместительству первый наш праздник"},
 
-"2026-03-22":{text:"А тут кое-кто слился с прогулки"},
-"2026-03-23":{text:"Тут мы первый раз визуализировали наш рост, до сих пор помню как ты переживала:)"},
+  "2026-02-08":{
+    text:"В эту знаменательную дату мы с тобой познакомились",
+    icon:"🍪"
+  },
+  "2026-02-16":{
+    text:"Первая фотка присланная тобой"
+  },
+  "2026-02-18":{
+    text:"Смешная фотка в шлеме, ты мой мини-рыцарь",
+    heart:true
+  },
+  "2026-02-19":{
+    text:"Переход на основу не заставил себя долго ждать"
+  },
+  "2026-02-23":{
+    text:"А тут мы с тобой впервые созвонились и играли в бравл старс, по совместительству первый наш праздник"
+  },
 
-"2026-04-04":{text:"Одно из самых важных наших событий - конечно же первая прогулка, очень долго не могли мы встретиться"},
-"2026-04-13":{text:"Вторая прогулка и первая куртка в краске",photo:false},
-"2026-04-14":{text:"Первый пройденный тест на личность, не знаю зачем оно тут, но пусть будет"},
+  "2026-03-22":{
+    text:"А тут кое-кто слился с прогулки"
+  },
+  "2026-03-23":{
+    text:"Тут мы первый раз визуализировали наш рост, до сих пор помню как ты переживала:)"
+  },
 
-"2026-05-02":{text:"ну тут и так все понятно"},
-"2026-05-11":{text:"первое серьезное обсуждение отношений"},
-"2026-05-24":{text:"первый долгий звонок, 11 с половиной часов слушать твой прекрасный голос было неимоверно круто"},
-"2026-05-26":{text:"Первый раз уезжал от тебя поздно ночью, а уже через месяц произойдет кое-что очень важное в наших жизнях"},
-"2026-05-30":{text:"первая фотка принцессы на мой телефон"},
+  "2026-04-04":{
+    text:"Одно из самых важных наших событий - конечно же первая прогулка, очень долго не могли мы встретиться"
+  },
+  "2026-04-13":{
+    text:"Вторая прогулка и первая куртка в краске"
+  },
+  "2026-04-14":{
+    text:"Первый пройденный тест на личность, не знаю зачем оно тут, но пусть будет"
+  },
 
-"2026-06-03":{text:"Это наверное была лучшая шутка за все время на тот момент, мне было очень смешно"},
-"2026-06-07":{text:"первая посиделка у меня, ты наконец-то примерила кофту бетмена"},
-"2026-06-16":{text:"первый adopt me. Помнишь как я тебе черепашку легендарную отдал?"},
-"2026-06-19":{text:"",photo:true},
-"2026-06-23":{text:"Первая совместная фотка и пимсик"},
-"2026-06-25":{text:"Первое «я тебя люблю»"},
-"2026-06-26":{text:"я тебя очень сильно люблю",heart:true},
+  "2026-05-02":{
+    text:"ну тут и так все понятно"
+  },
+  "2026-05-11":{
+    text:"первое серьезное обсуждение отношений"
+  },
+  "2026-05-24":{
+    text:"первый долгий звонок, 11 с половиной часов слушать твой прекрасный голос было неимоверно круто"
+  },
+  "2026-05-26":{
+    text:"Первый раз уезжал от тебя поздно ночью, а уже через месяц произойдет кое-что очень важное в наших жизнях"
+  },
+  "2026-05-30":{
+    text:"первая фотка принцессы на мой телефон"
+  },
 
-"2026-07-02":{text:"наша первая поездка на пляж вдвоем"},
-"2026-07-06":{text:"Первая подстриженная челочка, была конечно и до этого, но это другое"},
-"2026-07-14":{text:"Мой день рождения и твой первый подарок мне"},
-"2026-07-26":{text:"наш первый месяц",heart:true},
-"2026-07-31":{text:"мой любимый тарзанчик"},
+  "2026-06-03":{
+    text:"Это наверное была лучшая шутка за все время на тот момент, мне было очень смешно"
+  },
+  "2026-06-07":{
+    text:"первая посиделка у меня, ты наконец-то примерила кофту бетмена"
+  },
+  "2026-06-16":{
+    text:"первый adopt me. Помнишь как я тебе черепашку легендарную отдал?"
+  },
+  "2026-06-19":{
+    text:""
+  },
+  "2026-06-23":{
+    text:"Первая совместная фотка и пимсик"
+  },
+  "2026-06-25":{
+    text:"Первое «я тебя люблю»"
+  },
+  "2026-06-26":{
+    text:"я тебя очень сильно люблю",
+    heart:true
+  },
 
-"2026-08-04":{text:"мой маленький сладенький малышочек и попугай кеша"},
-"2026-08-06":{text:"твой день рождения Любимая и мой первый подарок тебе"},
-"2026-08-09":{text:"",photo:true},
-"2026-08-11":{text:"не помню че это было, но вроде какие-то китайские жвачки"},
-"2026-08-17":{text:"а тут я уехал загорать на солнышке",photo:false},
-"2026-08-25":{text:"а тут вот марик барбос появился"},
-"2026-08-26":{text:"безумно сильно тебя люблю",heart:true},
-"2026-08-27":{text:"я вернулся негром"},
+  "2026-07-02":{
+    text:"наша первая поездка на пляж вдвоем"
+  },
+  "2026-07-06":{
+    text:"Первая подстриженная челочка, была конечно и до этого, но это другое"
+  },
+  "2026-07-14":{
+    text:"Мой день рождения и твой первый подарок мне"
+  },
+  "2026-07-26":{
+    text:"наш первый месяц",
+    heart:true
+  },
+  "2026-07-31":{
+    text:"мой любимый тарзанчик"
+  },
 
-"2026-09-01":{text:"Алинкин-педофилкин"},
-"2026-09-26":{text:"еще один месяц вместе, еще один месяц люблю тебя",heart:true},
-"2026-09-30":{text:"в этом месяце у нас было очень много ссор и недопониманий, прости меня за все, я очень сильно люблю тебя",photo:false},
+  "2026-08-04":{
+    text:"мой маленький сладенький малышочек и попугай кеша"
+  },
+  "2026-08-06":{
+    text:"твой день рождения Любимая и мой первый подарок тебе"
+  },
+  "2026-08-09":{
+    text:""
+  },
+  "2026-08-11":{
+    text:"не помню че это было, но вроде какие-то китайские жвачки"
+  },
+  "2026-08-17":{
+    text:"а тут я уехал загорать на солнышке"
+  },
+  "2026-08-25":{
+    text:"а тут вот марик барбос появился"
+  },
+  "2026-08-26":{
+    text:"безумно сильно тебя люблю",
+    heart:true
+  },
+  "2026-08-27":{
+    text:"я вернулся негром"
+  },
 
-"2026-10-09":{text:"",photo:true},
-"2026-10-18":{text:"А это вот моя прицесса барби"},
-"2026-10-26":{text:"",photo:true},
-"2026-10-30":{text:"буль-буль-буль"},
+  "2026-09-01":{
+    text:"Алинкин-педофилкин"
+  },
+  "2026-09-26":{
+    text:"еще один месяц вместе, еще один месяц люблю тебя",
+    heart:true
+  },
+  "2026-09-30":{
+    text:"в этом месяце у нас было очень много ссор и недопониманий, прости меня за все, я очень сильно люблю тебя"
+  },
 
-"2026-11-07":{text:"первый поход в басей, мы такие спортики"},
-"2026-11-08":{text:"мистор и миссис картофелина"},
-"2026-11-26":{text:"еще один месяц, прибоижающий нас к той самой дате"},
-"2026-11-29":{text:"",photo:true},
+  "2026-10-09":{
+    text:""
+  },
+  "2026-10-18":{
+    text:"А это вот моя прицесса барби"
+  },
+  "2026-10-26":{
+    text:""
+  },
+  "2026-10-30":{
+    text:"буль-буль-буль"
+  },
 
-"2026-12-09":{text:"а тут мы втроем поспать решили"},
-"2026-12-11":{text:"наш первый поход на каток"},
-"2026-12-26":{text:"наши не легкие, но очень стоящие того пол года отношений, спасибо тебе за эти 6 месяцев, это только начало нашей великой истории"}
+  "2026-11-07":{
+    text:"первый поход в басей, мы такие спортики"
+  },
+  "2026-11-08":{
+    text:"мистор и миссис картофелина"
+  },
+  "2026-11-26":{
+    text:"еще один месяц, прибоижающий нас к той самой дате"
+  },
+  "2026-11-29":{
+    text:""
+  },
+
+  "2026-12-09":{
+    text:"а тут мы втроем поспать решили"
+  },
+  "2026-12-11":{
+    text:"наш первый поход на каток"
+  },
+  "2026-12-26":{
+    text:"наши не легкие, но очень стоящие того пол года отношений, спасибо тебе за эти 6 месяцев, это только начало нашей великой истории"
+  }
 };
 
 const start=Date.UTC(YEAR,1,1);
@@ -243,179 +773,405 @@ const dateAt=i=>new Date(start+i*86400000);
 const key=d=>`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}`;
 const fmt=d=>`${d.getUTCDate()} ${months[d.getUTCMonth()].name.toLowerCase()}`;
 
+/* Объёмные пиксельные персонажи */
 function character(alina,season){
-let hair="#76503b",skin="#f1c5a2",shirt,pants,hat="",scarf="";
-if(season==="winter"){
-shirt=alina?"#b76c72":"#557da8";
-pants=alina?"#53647b":"#45556b";
-hat=`<rect x="25" y="12" width="31" height="10" fill="${alina?"#b76c72":"#557da8"}"/><rect x="29" y="7" width="23" height="8" fill="${alina?"#d28a91":"#779ac0"}"/>`;
-scarf=`<rect x="28" y="43" width="25" height="7" fill="${alina?"#e6c1bd":"#d4e0ec"}"/>`;
-}else if(season==="spring"){
-shirt=alina?"#c98291":"#6c9ac1";
-pants=alina?"#858b99":"#83b4d9";
-}else if(season==="summer"){
-shirt="#f7f5ed";
-pants=alina?"#242832":"#9299a3";
-}else{
-shirt=alina?"#b8a2a0":"#315f9b";
-pants=alina?"#858b99":"#252a34";
-}
-return `<svg viewBox="0 0 82 150" role="img" aria-label="${alina?"Алина":"Лёша"}">
-<ellipse cx="41" cy="145" rx="25" ry="4" fill="#435365" opacity=".22"/>
-<rect x="28" y="20" width="28" height="27" fill="${skin}"/>
-<rect x="25" y="16" width="34" height="9" fill="${hair}"/>
-<rect x="23" y="23" width="7" height="19" fill="${hair}"/>
-<rect x="53" y="23" width="7" height="17" fill="${hair}"/>
-<rect x="32" y="30" width="4" height="4" fill="#49382f"/>
-<rect x="47" y="30" width="4" height="4" fill="#49382f"/>
-<rect x="37" y="39" width="9" height="3" fill="#b96e70"/>
-${hat}
-<rect x="27" y="46" width="29" height="42" fill="${shirt}"/>
-<rect x="31" y="48" width="8" height="36" fill="#ffffff" opacity=".15"/>
-${scarf}
-<rect x="18" y="51" width="10" height="32" fill="${shirt}"/>
-<rect x="55" y="51" width="10" height="32" fill="${shirt}"/>
-<rect x="29" y="87" width="12" height="42" fill="${pants}"/>
-<rect x="43" y="87" width="12" height="42" fill="${pants}"/>
-<rect x="27" y="127" width="16" height="9" fill="#514b4c"/>
-<rect x="42" y="127" width="16" height="9" fill="#514b4c"/>
-<rect x="39" y="49" width="4" height="35" fill="#ffffff" opacity=".12"/>
-</svg>`;
+
+  const hair="#79523c";
+  const hairLight="#9a7051";
+  const hairDark="#4c342b";
+  const skin="#f0c5a3";
+  const skinShadow="#d99d7e";
+
+  let shirt,pants,coat,accent,hat="",scarf="",shorts=false;
+
+  if(season==="winter"){
+    shirt=alina?"#bd777d":"#557da8";
+    coat=alina?"#a95d68":"#426b94";
+    pants=alina?"#53647b":"#45556b";
+    accent=alina?"#e8c1c1":"#d4e0ec";
+    hat=`
+      <rect x="19" y="12" width="27" height="7" fill="${coat}"/>
+      <rect x="23" y="6" width="19" height="8" fill="${coat}"/>
+      <rect x="22" y="13" width="21" height="3" fill="${accent}"/>
+      <rect x="29" y="3" width="7" height="4" fill="#fff"/>
+    `;
+    scarf=`
+      <rect x="22" y="36" width="22" height="6" fill="${accent}"/>
+      <rect x="37" y="39" width="6" height="17" fill="${accent}"/>
+      <rect x="23" y="37" width="18" height="2" fill="#ffffff80"/>
+    `;
+  }else if(season==="spring"){
+    shirt=alina?"#c98291":"#6c9ac1";
+    coat=shirt;
+    pants=alina?"#858b99":"#83b4d9";
+    accent=alina?"#e6b4bd":"#a8cce4";
+  }else if(season==="summer"){
+    shirt="#f7f5ed";
+    coat=shirt;
+    pants=alina?"#242832":"#9299a3";
+    accent="#ffffff";
+    shorts=true;
+  }else{
+    shirt=alina?"#c6b5ad":"#315f9b";
+    coat=alina?"#c6b5ad":"#315f9b";
+    pants=alina?"#858b99":"#252a34";
+    accent=alina?"#e3d4ca":"#5f87b7";
+  }
+
+  const hairBack=alina?`
+    <rect x="17" y="19" width="31" height="45" fill="${hairDark}"/>
+    <rect x="15" y="25" width="7" height="35" fill="${hair}"/>
+    <rect x="44" y="23" width="7" height="39" fill="${hair}"/>
+    <rect x="18" y="23" width="29" height="38" fill="${hair}"/>
+    <rect x="20" y="25" width="4" height="31" fill="${hairLight}"/>
+    <rect x="45" y="28" width="3" height="29" fill="${hairLight}"/>
+  `:`
+    <rect x="19" y="17" width="28" height="13" fill="${hairDark}"/>
+    <rect x="17" y="21" width="6" height="17" fill="${hair}"/>
+    <rect x="44" y="21" width="6" height="15" fill="${hair}"/>
+    <rect x="22" y="16" width="23" height="5" fill="${hairLight}"/>
+  `;
+
+  const hairFront=`
+    <rect x="19" y="17" width="28" height="8" fill="${hair}"/>
+    <rect x="17" y="21" width="7" height="13" fill="${hair}"/>
+    <rect x="43" y="21" width="7" height="12" fill="${hairDark}"/>
+    <rect x="23" y="17" width="17" height="3" fill="${hairLight}"/>
+  `;
+
+  return `
+  <svg class="sprite" viewBox="0 0 64 100" role="img" aria-label="${alina?"Алина":"Лёша"}">
+
+    <!-- Тень -->
+    <ellipse cx="32" cy="96" rx="20" ry="3" fill="#26394d" opacity=".25"/>
+
+    <!-- Волосы сзади -->
+    ${hairBack}
+
+    <!-- Ноги -->
+    <g class="leg-left">
+      <rect x="22" y="64" width="9" height="23" fill="${pants}"/>
+      <rect x="22" y="65" width="4" height="20" fill="#ffffff22"/>
+      <rect x="21" y="85" width="11" height="7" fill="#45434a"/>
+      <rect x="19" y="90" width="14" height="5" fill="#514b4c"/>
+      <rect x="19" y="90" width="8" height="2" fill="#827b7a"/>
+    </g>
+    <g class="leg-right">
+      <rect x="34" y="64" width="9" height="23" fill="${pants}"/>
+      <rect x="39" y="66" width="3" height="19" fill="#00000020"/>
+      <rect x="34" y="85" width="11" height="7" fill="#45434a"/>
+      <rect x="33" y="90" width="14" height="5" fill="#514b4c"/>
+      <rect x="39" y="90" width="7" height="2" fill="#827b7a"/>
+    </g>
+
+    <!-- Длинные рукава -->
+    <g class="arm-left">
+      <rect x="12" y="39" width="9" height="23" fill="${coat}"/>
+      <rect x="12" y="40" width="4" height="19" fill="#ffffff24"/>
+      <rect x="12" y="59" width="8" height="7" fill="${skin}"/>
+      <rect x="12" y="59" width="3" height="4" fill="${skinShadow}"/>
+    </g>
+    <g class="arm-right">
+      <rect x="43" y="39" width="9" height="23" fill="${coat}"/>
+      <rect x="48" y="40" width="4" height="19" fill="#00000020"/>
+      <rect x="44" y="59" width="8" height="7" fill="${skin}"/>
+      <rect x="49" y="59" width="3" height="4" fill="${skinShadow}"/>
+    </g>
+
+    <!-- Тело -->
+    <rect x="21" y="36" width="24" height="30" fill="${shirt}"/>
+    <rect x="21" y="37" width="5" height="26" fill="#ffffff38"/>
+    <rect x="40" y="38" width="5" height="25" fill="#00000020"/>
+    <rect x="26" y="36" width="14" height="3" fill="#ffffff38"/>
+    <rect x="22" y="64" width="22" height="4" fill="#00000018"/>
+
+    <!-- Детали одежды -->
+    ${season==="winter"?`
+      <rect x="21" y="36" width="24" height="5" fill="${coat}"/>
+      <rect x="30" y="42" width="5" height="20" fill="${accent}"/>
+      <rect x="31" y="45" width="3" height="3" fill="#f5e9d8"/>
+      <rect x="31" y="53" width="3" height="3" fill="#f5e9d8"/>
+    `:""}
+    ${season==="spring"?`
+      <rect x="30" y="39" width="4" height="3" fill="${accent}"/>
+      <rect x="29" y="45" width="6" height="2" fill="#ffffff55"/>
+    `:""}
+    ${season==="summer"?`
+      <rect x="29" y="39" width="6" height="3" fill="#d9d6ce"/>
+      <rect x="30" y="45" width="4" height="2" fill="#e8e5dc"/>
+    `:""}
+    ${season==="autumn"?`
+      <rect x="21" y="36" width="24" height="5" fill="${coat}"/>
+      <rect x="31" y="40" width="3" height="23" fill="${accent}"/>
+      <rect x="25" y="45" width="3" height="3" fill="#e5d7c8"/>
+    `:""}
+
+    <!-- Шея -->
+    <rect x="28" y="29" width="10" height="10" fill="${skinShadow}"/>
+    <rect x="29" y="29" width="8" height="8" fill="${skin}"/>
+
+    <!-- Голова -->
+    <rect x="21" y="15" width="23" height="19" fill="${skin}"/>
+    <rect x="21" y="17" width="3" height="13" fill="${skinShadow}"/>
+    <rect x="41" y="18" width="3" height="12" fill="${skinShadow}"/>
+    <rect x="25" y="20" width="3" height="3" fill="#49382f"/>
+    <rect x="37" y="20" width="3" height="3" fill="#49382f"/>
+    <rect x="31" y="25" width="3" height="3" fill="#d99d7e"/>
+    <rect x="29" y="29" width="8" height="2" fill="#b96e70"/>
+
+    <!-- Волосы спереди -->
+    ${hairFront}
+
+    <!-- Зимние аксессуары -->
+    ${hat}
+    ${scarf}
+
+    <!-- Небольшие блики для объёма -->
+    <rect x="24" y="18" width="3" height="3" fill="#ffffff25"/>
+    <rect x="24" y="38" width="3" height="8" fill="#ffffff20"/>
+  </svg>`;
 }
 
+/* Фон и деревья */
 function landscape(season){
-let s=`<rect y="650" width="1200" height="250" fill="${season==="winter"?"#eef7ff":season==="spring"?"#78b77d":season==="summer"?"#65ad68":"#b77a48"}"/>`;
-function tree(x,y,kind){
-let trunk=`<rect x="${x+27}" y="${y+54}" width="12" height="80" fill="#76513d"/>`;
-if(kind==="winter")return trunk+`<rect x="${x+8}" y="${y+35}" width="50" height="14" fill="#f8fcff"/><rect x="${x+14}" y="${y+17}" width="38" height="14" fill="#f8fcff"/><rect x="${x+21}" y="${y}" width="24" height="14" fill="#f8fcff"/>`;
-let colors=kind==="spring"?["#75b878","#a4d28e"]:kind==="summer"?["#438d57","#72bd70","#f5d6e5"]:["#d69a43","#e5b34e","#bd7140"];
-return trunk+`<rect x="${x+7}" y="${y+26}" width="52" height="30" fill="${colors[0]}"/><rect x="${x+15}" y="${y+8}" width="37" height="27" fill="${colors[1]}"/>`+(kind==="summer"?`<rect x="${x+22}" y="${y+12}" width="7" height="7" fill="#fff0a8"/><rect x="${x+44}" y="${y+36}" width="6" height="6" fill="#f7c5d8"/>`:"");
-}
-[[-35,460],[155,530],[920,470],[1080,520],[360,580],[750,570]].forEach(([x,y],i)=>{
-s+=tree(x,y,season==="spring"&&i%2?"bare":season);
-if(season==="spring"&&i%2)s+=`<rect x="${x+27}" y="${y+54}" width="4" height="80" fill="#8d694d"/>`;
-});
-if(season==="summer"){
-s+=`<path d="M0 760 Q250 700 480 770 T950 760 T1200 740 L1200 900 L0 900Z" fill="#69b9d1"/><path d="M0 780 Q260 720 480 790 T950 780 T1200 760" fill="none" stroke="#bcecf0" stroke-width="8"/>`;
-for(let i=0;i<36;i++){
-let x=(i*97)%1180,y=735+(i*43)%145;
-s+=`<rect x="${x}" y="${y}" width="5" height="5" fill="${["#f4d36d","#f5a6bd","#fff0d0"][i%3]}"/>`;
-}
-}
-if(season==="winter")s+=`<path d="M0 690 Q220 650 430 695 T850 685 T1200 700 L1200 900 L0 900Z" fill="#f7fbff"/>`;
-return s;
+
+  let s=`<rect y="650" width="1200" height="250" fill="${
+    season==="winter"?"#eef7ff":
+    season==="spring"?"#78b77d":
+    season==="summer"?"#65ad68":"#b77a48"
+  }"/>`;
+
+  function tree(x,y,kind){
+    let trunk=`<rect x="${x+27}" y="${y+54}" width="12" height="80" fill="#76513d"/>`;
+
+    if(kind==="winter"){
+      return trunk+
+        `<rect x="${x+8}" y="${y+35}" width="50" height="14" fill="#f8fcff"/>
+         <rect x="${x+14}" y="${y+17}" width="38" height="14" fill="#f8fcff"/>
+         <rect x="${x+21}" y="${y}" width="24" height="14" fill="#f8fcff"/>`;
+    }
+
+    let colors=kind==="spring"
+      ?["#75b878","#a4d28e"]
+      :kind==="summer"
+      ?["#438d57","#72bd70","#f5d6e5"]
+      :["#d69a43","#e5b34e","#bd7140"];
+
+    return trunk+
+      `<rect x="${x+7}" y="${y+26}" width="52" height="30" fill="${colors[0]}"/>
+       <rect x="${x+15}" y="${y+8}" width="37" height="27" fill="${colors[1]}"/>`+
+      (kind==="summer"
+        ?`<rect x="${x+22}" y="${y+12}" width="7" height="7" fill="#fff0a8"/>
+          <rect x="${x+44}" y="${y+36}" width="6" height="6" fill="#f7c5d8"/>`
+        :"");
+  }
+
+  [[-35,460],[155,530],[920,470],[1080,520],[360,580],[750,570]].forEach(([x,y],i)=>{
+    s+=tree(x,y,season==="spring"&&i%2?"bare":season);
+  });
+
+  if(season==="summer"){
+    s+=`<path d="M0 760 Q250 700 480 770 T950 760 T1200 740 L1200 900 L0 900Z" fill="#69b9d1"/>
+    <path d="M0 780 Q260 720 480 790 T950 780 T1200 760" fill="none" stroke="#bcecf0" stroke-width="8"/>`;
+
+    for(let i=0;i<36;i++){
+      let x=(i*97)%1180,y=735+(i*43)%145;
+      s+=`<rect x="${x}" y="${y}" width="5" height="5" fill="${["#f4d36d","#f5a6bd","#fff0d0"][i%3]}"/>`;
+    }
+  }
+
+  if(season==="winter"){
+    s+=`<path d="M0 690 Q220 650 430 695 T850 685 T1200 700 L1200 900 L0 900Z" fill="#f7fbff"/>`;
+  }
+
+  return s;
 }
 
 function weather(season){
-let w=$("weather");
-w.innerHTML="";
-if(season!=="winter"&&season!=="autumn")return;
-for(let i=0;i<55;i++){
-let el=document.createElement("i");
-el.className=season==="winter"?"flake":"raindrop";
-el.style.left=(i*37%100)+"%";
-el.style.animationDuration=(season==="winter"?5:1.5)+(i%7)*.55+"s";
-el.style.animationDelay=-(i%13)*.6+"s";
-w.append(el);
-}
+  let w=$("weather");
+  w.innerHTML="";
+
+  if(season!=="winter"&&season!=="autumn")return;
+
+  for(let i=0;i<55;i++){
+    let el=document.createElement("i");
+    el.className=season==="winter"?"flake":"raindrop";
+    el.style.left=(i*37%100)+"%";
+    el.style.animationDuration=(season==="winter"?5:1.5)+(i%7)*.55+"s";
+    el.style.animationDelay=-(i%13)*.6+"s";
+    w.append(el);
+  }
 }
 
+/* Открытие события и загрузка медиа */
 function event(k){
-let e=events[k];
-if(!e)return;
-$("modalIcon").textContent=(e.icon||"")+(e.heart?" ❤️":"");
-$("modalTitle").textContent="Воспоминание";
-$("modalText").textContent=e.text||"";
-$("modalText").style.display=e.text?"block":"none";
-$("photoPlaceholder").style.display=e.photo===false?"none":"flex";
-$("modalBackdrop").classList.add("show");
+  let e=events[k];
+  if(!e)return;
+
+  $("modalIcon").textContent=(e.icon||"")+(e.heart?" ❤️":"");
+  $("modalTitle").textContent="Воспоминание — "+k.split("-").reverse().join(".");
+  $("modalText").textContent=e.text||"";
+  $("modalText").style.display=e.text?"block":"none";
+
+  const gallery=$("mediaGallery");
+  gallery.innerHTML="";
+
+  // Поддерживаются как массивы images/videos, так и одиночные image/video.
+  const images=e.images||(e.image?[e.image]:[]);
+  const videos=e.videos||(e.video?[e.video]:[]);
+
+  images.forEach(src=>{
+    const img=document.createElement("img");
+    img.src=src;
+    img.alt="Фотография воспоминания";
+    img.loading="lazy";
+    img.onerror=()=>{
+      const error=document.createElement("div");
+      error.className="media-error";
+      error.textContent="Не удалось загрузить фотографию: "+src;
+      img.replaceWith(error);
+    };
+    gallery.append(img);
+  });
+
+  videos.forEach(src=>{
+    const video=document.createElement("video");
+    video.src=src;
+    video.controls=true;
+    video.playsInline=true;
+    video.preload="metadata";
+    video.onerror=()=>{
+      const error=document.createElement("div");
+      error.className="media-error";
+      error.textContent="Не удалось загрузить видео: "+src;
+      video.replaceWith(error);
+    };
+    gallery.append(video);
+  });
+
+  $("modalBackdrop").classList.add("show");
 }
 
+/* Отрисовка календаря */
 function render(){
-let now=dateAt(index);
-let m=now.getUTCMonth();
-let season=months[m].season;
-let kNow=key(now);
-let isTogether=now.getTime()>=togetherStart;
 
-$("scene").className=`scene ${season}`;
-$("landscape").innerHTML=landscape(season);
-weather(season);
-$("heroPeople").innerHTML=character(true,season)+(isTogether?character(false,season):"");
-$("monthLabel").textContent=months[m].name+" "+YEAR;
-$("seasonLabel").textContent=seasonNames[season];
-$("counter").textContent=`День ${index+1} из ${total}`;
-$("progressBar").style.width=(index+1)/total*100+"%";
-$("dateNow").textContent="Сейчас: "+fmt(now);
+  let now=dateAt(index);
+  let m=now.getUTCMonth();
+  let season=months[m].season;
+  let kNow=key(now);
+  let isTogether=now.getTime()>=togetherStart;
 
-$("prevBtn").disabled=index<=0;
-$("nextBtn").disabled=index>=total-1;
+  $("scene").className=`scene ${season}`;
+  $("landscape").innerHTML=landscape(season);
+  weather(season);
 
-let cal=$("calendar");
-cal.innerHTML="";
-let offset=(new Date(Date.UTC(YEAR,m,1)).getUTCDay()+6)%7;
+  $("heroPeople").innerHTML=
+    character(true,season)+
+    (isTogether?character(false,season):"");
 
-for(let i=0;i<offset;i++){
-let b=document.createElement("div");
-b.className="day empty";
-cal.append(b);
-}
+  $("monthLabel").textContent=months[m].name+" "+YEAR;
+  $("seasonLabel").textContent=seasonNames[season];
+  $("counter").textContent=`День ${index+1} из ${total}`;
+  $("progressBar").style.width=(index+1)/total*100+"%";
+  $("dateNow").textContent="Сейчас: "+fmt(now);
 
-for(let n=1;n<=months[m].days;n++){
-let d=new Date(Date.UTC(YEAR,m,n));
-let k=key(d);
-let di=Math.round((Date.UTC(YEAR,m,n)-start)/86400000);
-let cell=document.createElement("button");
-cell.type="button";
-cell.className="day";
+  $("prevBtn").disabled=index<=0;
+  $("nextBtn").disabled=index>=total-1;
 
-if(di<index)cell.classList.add("past");
-else if(di===index)cell.classList.add("current");
-else cell.classList.add("future");
+  let cal=$("calendar");
+  cal.innerHTML="";
 
-if(m>=5&&n===26)cell.classList.add("heart-date");
-cell.disabled=di!==index;
+  let offset=(new Date(Date.UTC(YEAR,m,1)).getUTCDay()+6)%7;
 
-let content=`<div class="num">${n}</div>`;
+  for(let i=0;i<offset;i++){
+    let b=document.createElement("div");
+    b.className="day empty";
+    cal.append(b);
+  }
 
-if(di===index){
-content+=`<div class="avatars">${isTogether?"👩🏻‍🦰👨🏻‍🦱":"👩🏻‍🦰"}</div>`;
-}
+  for(let n=1;n<=months[m].days;n++){
 
-if(m>=5&&n===26){
-let count=m-4;
-content+=`<div class="hearts">${m===5?"♥½":"♥".repeat(count)}</div>`;
-}
+    let d=new Date(Date.UTC(YEAR,m,n));
+    let k=key(d);
+    let di=Math.round((Date.UTC(YEAR,m,n)-start)/86400000);
 
-if(events[k]){
-if(events[k].heart)content+=`<div class="event-heart">♥</div>`;
-let label=events[k].text||"Фото";
-content+=`<div class="mini-event">${label}</div>`;
-}
+    let cell=document.createElement("button");
+    cell.type="button";
+    cell.className="day";
 
-cell.innerHTML=content;
-cell.addEventListener("click",()=>event(k));
-cal.append(cell);
-}
+    if(di<index)cell.classList.add("past");
+    else if(di===index)cell.classList.add("current");
+    else cell.classList.add("future");
+
+    if(m>=5&&n===26)cell.classList.add("heart-date");
+
+    cell.disabled=di!==index;
+
+    let content=`<div class="num">${n}</div>`;
+
+    if(di===index){
+      content+=`<div class="avatars">
+        ${character(true,season)}
+        ${isTogether?character(false,season):""}
+      </div>`;
+    }
+
+    if(m>=5&&n===26){
+      let count=m-4;
+      content+=`<div class="hearts">${m===5?"♥½":"♥".repeat(count)}</div>`;
+    }
+
+    if(events[k]){
+      if(events[k].heart)content+=`<div class="event-heart">♥</div>`;
+      let label=events[k].text||"Фото / видео";
+      if(label){
+        content+=`<div class="mini-event">${label}</div>`;
+      }
+    }
+
+    cell.innerHTML=content;
+    cell.addEventListener("click",()=>event(k));
+    cal.append(cell);
+  }
 }
 
 function move(step){
-let next=index+step;
-if(next<0||next>=total)return;
-index=next;
-render();
-let k=key(dateAt(index));
-if(events[k])event(k);
+  let next=index+step;
+  if(next<0||next>=total)return;
+
+  index=next;
+  render();
+
+  let k=key(dateAt(index));
+  if(events[k])event(k);
 }
 
+/* Управление */
 $("prevBtn").addEventListener("click",()=>move(-1));
 $("nextBtn").addEventListener("click",()=>move(1));
-$("closeModal").addEventListener("click",()=>$("modalBackdrop").classList.remove("show"));
+
+function closeModal(){
+  $("modalBackdrop").classList.remove("show");
+
+  // Останавливаем видео при закрытии окна.
+  $("mediaGallery").querySelectorAll("video").forEach(video=>{
+    video.pause();
+    video.currentTime=0;
+  });
+}
+
+$("closeModal").addEventListener("click",closeModal);
+
 $("modalBackdrop").addEventListener("click",e=>{
-if(e.target===$("modalBackdrop"))$("modalBackdrop").classList.remove("show");
+  if(e.target===$("modalBackdrop"))closeModal();
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeModal();
 });
 
 render();
+
 });
 </script>
 </body>
