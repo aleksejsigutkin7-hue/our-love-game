@@ -774,163 +774,179 @@ const key=d=>`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}
 const fmt=d=>`${d.getUTCDate()} ${months[d.getUTCMonth()].name.toLowerCase()}`;
 
 /* Объёмные пиксельные персонажи */
+
 function character(alina,season){
-
-  const hair="#79523c";
-  const hairLight="#9a7051";
-  const hairDark="#4c342b";
-  const skin="#f0c5a3";
+  const hair="#76503b";
+  const hairLight="#9a6b4d";
+  const hairDark="#523729";
+  const skin="#f1c5a2";
   const skinShadow="#d99d7e";
-
-  let shirt,pants,coat,accent,hat="",scarf="",shorts=false;
+  let shirt,pants,hat="",scarf="",jacket="";
 
   if(season==="winter"){
-    shirt=alina?"#bd777d":"#557da8";
-    coat=alina?"#a95d68":"#426b94";
+    shirt=alina?"#b76c72":"#557da8";
     pants=alina?"#53647b":"#45556b";
-    accent=alina?"#e8c1c1":"#d4e0ec";
+    jacket=`
+      <rect x="25" y="46" width="32" height="42" fill="${shirt}"/>
+      <rect x="27" y="48" width="28" height="38" fill="${alina?"#c77d83":"#668bb3"}"/>
+      <rect x="25" y="48" width="5" height="35" fill="${alina?"#a95d68":"#426b98"}"/>
+      <rect x="53" y="48" width="5" height="35" fill="${alina?"#a95d68":"#426b98"}"/>
+      <rect x="39" y="48" width="3" height="38" fill="${alina?"#8e4e5a":"#385d85"}"/>
+    `;
     hat=`
-      <rect x="19" y="12" width="27" height="7" fill="${coat}"/>
-      <rect x="23" y="6" width="19" height="8" fill="${coat}"/>
-      <rect x="22" y="13" width="21" height="3" fill="${accent}"/>
-      <rect x="29" y="3" width="7" height="4" fill="#fff"/>
+      <rect x="23" y="12" width="36" height="11" fill="${alina?"#b76c72":"#557da8"}"/>
+      <rect x="28" y="5" width="26" height="10" fill="${alina?"#d28a91":"#779ac0"}"/>
+      <rect x="35" y="2" width="12" height="5" fill="#fff"/>
+      <rect x="22" y="19" width="38" height="4" fill="${alina?"#e6c1bd":"#d4e0ec"}"/>
     `;
     scarf=`
-      <rect x="22" y="36" width="22" height="6" fill="${accent}"/>
-      <rect x="37" y="39" width="6" height="17" fill="${accent}"/>
-      <rect x="23" y="37" width="18" height="2" fill="#ffffff80"/>
+      <rect x="27" y="43" width="28" height="7" fill="${alina?"#e6c1bd":"#d4e0ec"}"/>
+      <rect x="48" y="47" width="7" height="17" fill="${alina?"#e6c1bd":"#d4e0ec"}"/>
+      <rect x="49" y="48" width="3" height="13" fill="#ffffff" opacity=".3"/>
     `;
   }else if(season==="spring"){
     shirt=alina?"#c98291":"#6c9ac1";
-    coat=shirt;
     pants=alina?"#858b99":"#83b4d9";
-    accent=alina?"#e6b4bd":"#a8cce4";
+    jacket=`
+      <rect x="26" y="46" width="30" height="42" fill="${shirt}"/>
+      <rect x="20" y="50" width="9" height="32" fill="${shirt}"/>
+      <rect x="53" y="50" width="9" height="32" fill="${shirt}"/>
+      <rect x="39" y="47" width="3" height="39" fill="#ffffff" opacity=".2"/>
+    `;
   }else if(season==="summer"){
     shirt="#f7f5ed";
-    coat=shirt;
     pants=alina?"#242832":"#9299a3";
-    accent="#ffffff";
-    shorts=true;
+    jacket=`
+      <rect x="27" y="46" width="28" height="40" fill="${shirt}"/>
+      <rect x="20" y="50" width="9" height="26" fill="${shirt}"/>
+      <rect x="53" y="50" width="9" height="26" fill="${shirt}"/>
+      <rect x="30" y="49" width="5" height="33" fill="#ffffff"/>
+      <rect x="42" y="49" width="3" height="33" fill="#e5e3db"/>
+    `;
   }else{
-    shirt=alina?"#c6b5ad":"#315f9b";
-    coat=alina?"#c6b5ad":"#315f9b";
+    shirt=alina?"#b8a2a0":"#315f9b";
     pants=alina?"#858b99":"#252a34";
-    accent=alina?"#e3d4ca":"#5f87b7";
+    jacket=`
+      <rect x="25" y="46" width="32" height="42" fill="${shirt}"/>
+      <rect x="20" y="50" width="9" height="32" fill="${shirt}"/>
+      <rect x="53" y="50" width="9" height="32" fill="${shirt}"/>
+      <rect x="28" y="48" width="27" height="37" fill="${alina?"#c7b1ae":"#416eaa"}"/>
+      <rect x="39" y="48" width="3" height="39" fill="#ffffff" opacity=".2"/>
+    `;
   }
 
   const hairBack=alina?`
-    <rect x="17" y="19" width="31" height="45" fill="${hairDark}"/>
-    <rect x="15" y="25" width="7" height="35" fill="${hair}"/>
-    <rect x="44" y="23" width="7" height="39" fill="${hair}"/>
-    <rect x="18" y="23" width="29" height="38" fill="${hair}"/>
-    <rect x="20" y="25" width="4" height="31" fill="${hairLight}"/>
-    <rect x="45" y="28" width="3" height="29" fill="${hairLight}"/>
+    <!-- Длинные волосы Алины до середины спины -->
+    <rect x="19" y="17" width="12" height="39" fill="${hairDark}"/>
+    <rect x="51" y="17" width="12" height="39" fill="${hairDark}"/>
+    <rect x="20" y="39" width="10" height="29" fill="${hair}"/>
+    <rect x="52" y="39" width="10" height="29" fill="${hair}"/>
+    <rect x="21" y="62" width="9" height="13" fill="${hairLight}"/>
+    <rect x="52" y="62" width="9" height="13" fill="${hairLight}"/>
+    <rect x="23" y="72" width="7" height="9" fill="${hairDark}"/>
+    <rect x="53" y="72" width="7" height="9" fill="${hairDark}"/>
   `:`
-    <rect x="19" y="17" width="28" height="13" fill="${hairDark}"/>
-    <rect x="17" y="21" width="6" height="17" fill="${hair}"/>
-    <rect x="44" y="21" width="6" height="15" fill="${hair}"/>
-    <rect x="22" y="16" width="23" height="5" fill="${hairLight}"/>
+    <!-- Короткая мужская причёска Лёши -->
+    <rect x="23" y="16" width="9" height="25" fill="${hairDark}"/>
+    <rect x="51" y="16" width="9" height="25" fill="${hairDark}"/>
+    <rect x="25" y="10" width="31" height="12" fill="${hair}"/>
+    <rect x="29" y="7" width="23" height="8" fill="${hairLight}"/>
+    <rect x="23" y="20" width="7" height="13" fill="${hair}"/>
+    <rect x="53" y="20" width="7" height="12" fill="${hair}"/>
+    <rect x="29" y="31" width="5" height="5" fill="${hairDark}"/>
+    <rect x="50" y="31" width="5" height="5" fill="${hairDark}"/>
   `;
 
-  const hairFront=`
-    <rect x="19" y="17" width="28" height="8" fill="${hair}"/>
-    <rect x="17" y="21" width="7" height="13" fill="${hair}"/>
-    <rect x="43" y="21" width="7" height="12" fill="${hairDark}"/>
-    <rect x="23" y="17" width="17" height="3" fill="${hairLight}"/>
+  const hairFront=alina?`
+    <!-- Чёлка и пряди Алины -->
+    <rect x="25" y="14" width="32" height="9" fill="${hair}"/>
+    <rect x="27" y="11" width="27" height="6" fill="${hairLight}"/>
+    <rect x="25" y="20" width="6" height="16" fill="${hair}"/>
+    <rect x="53" y="20" width="6" height="15" fill="${hair}"/>
+    <rect x="31" y="21" width="7" height="4" fill="${hairLight}"/>
+  `:`
+    <!-- Короткая боковая чёлка Лёши -->
+    <rect x="26" y="14" width="31" height="8" fill="${hair}"/>
+    <rect x="30" y="10" width="23" height="6" fill="${hairLight}"/>
+    <rect x="27" y="20" width="6" height="8" fill="${hair}"/>
+    <rect x="33" y="20" width="7" height="4" fill="${hairLight}"/>
+    <rect x="51" y="20" width="6" height="7" fill="${hairDark}"/>
   `;
 
   return `
-  <svg class="sprite" viewBox="0 0 64 100" role="img" aria-label="${alina?"Алина":"Лёша"}">
+  <svg viewBox="0 0 82 145" role="img"
+       aria-label="${alina?"Алина":"Лёша"}"
+       shape-rendering="crispEdges">
+    <ellipse cx="41" cy="140" rx="25" ry="4"
+             fill="#435365" opacity=".22"/>
 
-    <!-- Тень -->
-    <ellipse cx="32" cy="96" rx="20" ry="3" fill="#26394d" opacity=".25"/>
-
-    <!-- Волосы сзади -->
     ${hairBack}
 
-    <!-- Ноги -->
-    <g class="leg-left">
-      <rect x="22" y="64" width="9" height="23" fill="${pants}"/>
-      <rect x="22" y="65" width="4" height="20" fill="#ffffff22"/>
-      <rect x="21" y="85" width="11" height="7" fill="#45434a"/>
-      <rect x="19" y="90" width="14" height="5" fill="#514b4c"/>
-      <rect x="19" y="90" width="8" height="2" fill="#827b7a"/>
-    </g>
-    <g class="leg-right">
-      <rect x="34" y="64" width="9" height="23" fill="${pants}"/>
-      <rect x="39" y="66" width="3" height="19" fill="#00000020"/>
-      <rect x="34" y="85" width="11" height="7" fill="#45434a"/>
-      <rect x="33" y="90" width="14" height="5" fill="#514b4c"/>
-      <rect x="39" y="90" width="7" height="2" fill="#827b7a"/>
-    </g>
+    <!-- Голова и объём лица -->
+    <rect x="28" y="18" width="28" height="27" fill="${skin}"/>
+    <rect x="31" y="20" width="22" height="22" fill="#f7d1b3"/>
+    <rect x="28" y="25" width="4" height="14" fill="${skinShadow}"/>
+    <rect x="53" y="25" width="4" height="14" fill="${skinShadow}"/>
+    <rect x="27" y="29" width="3" height="6" fill="${skin}"/>
+    <rect x="54" y="29" width="3" height="6" fill="${skin}"/>
 
-    <!-- Длинные рукава -->
-    <g class="arm-left">
-      <rect x="12" y="39" width="9" height="23" fill="${coat}"/>
-      <rect x="12" y="40" width="4" height="19" fill="#ffffff24"/>
-      <rect x="12" y="59" width="8" height="7" fill="${skin}"/>
-      <rect x="12" y="59" width="3" height="4" fill="${skinShadow}"/>
-    </g>
-    <g class="arm-right">
-      <rect x="43" y="39" width="9" height="23" fill="${coat}"/>
-      <rect x="48" y="40" width="4" height="19" fill="#00000020"/>
-      <rect x="44" y="59" width="8" height="7" fill="${skin}"/>
-      <rect x="49" y="59" width="3" height="4" fill="${skinShadow}"/>
-    </g>
-
-    <!-- Тело -->
-    <rect x="21" y="36" width="24" height="30" fill="${shirt}"/>
-    <rect x="21" y="37" width="5" height="26" fill="#ffffff38"/>
-    <rect x="40" y="38" width="5" height="25" fill="#00000020"/>
-    <rect x="26" y="36" width="14" height="3" fill="#ffffff38"/>
-    <rect x="22" y="64" width="22" height="4" fill="#00000018"/>
-
-    <!-- Детали одежды -->
-    ${season==="winter"?`
-      <rect x="21" y="36" width="24" height="5" fill="${coat}"/>
-      <rect x="30" y="42" width="5" height="20" fill="${accent}"/>
-      <rect x="31" y="45" width="3" height="3" fill="#f5e9d8"/>
-      <rect x="31" y="53" width="3" height="3" fill="#f5e9d8"/>
-    `:""}
-    ${season==="spring"?`
-      <rect x="30" y="39" width="4" height="3" fill="${accent}"/>
-      <rect x="29" y="45" width="6" height="2" fill="#ffffff55"/>
-    `:""}
-    ${season==="summer"?`
-      <rect x="29" y="39" width="6" height="3" fill="#d9d6ce"/>
-      <rect x="30" y="45" width="4" height="2" fill="#e8e5dc"/>
-    `:""}
-    ${season==="autumn"?`
-      <rect x="21" y="36" width="24" height="5" fill="${coat}"/>
-      <rect x="31" y="40" width="3" height="23" fill="${accent}"/>
-      <rect x="25" y="45" width="3" height="3" fill="#e5d7c8"/>
-    `:""}
-
-    <!-- Шея -->
-    <rect x="28" y="29" width="10" height="10" fill="${skinShadow}"/>
-    <rect x="29" y="29" width="8" height="8" fill="${skin}"/>
-
-    <!-- Голова -->
-    <rect x="21" y="15" width="23" height="19" fill="${skin}"/>
-    <rect x="21" y="17" width="3" height="13" fill="${skinShadow}"/>
-    <rect x="41" y="18" width="3" height="12" fill="${skinShadow}"/>
-    <rect x="25" y="20" width="3" height="3" fill="#49382f"/>
-    <rect x="37" y="20" width="3" height="3" fill="#49382f"/>
-    <rect x="31" y="25" width="3" height="3" fill="#d99d7e"/>
-    <rect x="29" y="29" width="8" height="2" fill="#b96e70"/>
-
-    <!-- Волосы спереди -->
     ${hairFront}
 
-    <!-- Зимние аксессуары -->
-    ${hat}
+    <!-- Брови -->
+    <rect x="32" y="26" width="7" height="2" fill="#513a30"/>
+    <rect x="45" y="26" width="7" height="2" fill="#513a30"/>
+
+    <!-- Хорошо заметные глаза: белки и зрачки -->
+    <rect x="32" y="29" width="7" height="6" fill="#fffdf7"/>
+    <rect x="45" y="29" width="7" height="6" fill="#fffdf7"/>
+    <rect x="35" y="29" width="3" height="6" fill="#49382f"/>
+    <rect x="48" y="29" width="3" height="6" fill="#49382f"/>
+    <rect x="36" y="30" width="1" height="2" fill="#171717"/>
+    <rect x="49" y="30" width="1" height="2" fill="#171717"/>
+    <rect x="33" y="29" width="2" height="1" fill="#ffffff"/>
+    <rect x="46" y="29" width="2" height="1" fill="#ffffff"/>
+
+    <!-- Нос, щёки и улыбка -->
+    <rect x="40" y="34" width="3" height="3" fill="${skinShadow}"/>
+    <rect x="31" y="36" width="4" height="2" fill="#eaa0a0" opacity=".65"/>
+    <rect x="49" y="36" width="4" height="2" fill="#eaa0a0" opacity=".65"/>
+    <rect x="38" y="40" width="8" height="2" fill="#a9545b"/>
+    <rect x="40" y="40" width="4" height="1" fill="#f5d0c0"/>
+
+    <!-- Шея -->
+    <rect x="36" y="42" width="12" height="8" fill="${skin}"/>
+    <rect x="36" y="46" width="12" height="3" fill="${skinShadow}" opacity=".5"/>
+
+    <!-- Одежда -->
+    ${jacket}
+
+    <!-- Руки -->
+    <rect x="18" y="51" width="9" height="25" fill="${shirt}"/>
+    <rect x="55" y="51" width="9" height="25" fill="${shirt}"/>
+    <rect x="19" y="74" width="7" height="9" fill="${skin}"/>
+    <rect x="56" y="74" width="7" height="9" fill="${skin}"/>
+    <rect x="19" y="51" width="3" height="22" fill="#ffffff" opacity=".16"/>
+    <rect x="55" y="51" width="3" height="22" fill="#ffffff" opacity=".16"/>
+
     ${scarf}
 
-    <!-- Небольшие блики для объёма -->
-    <rect x="24" y="18" width="3" height="3" fill="#ffffff25"/>
-    <rect x="24" y="38" width="3" height="8" fill="#ffffff20"/>
+    <!-- Объёмные брюки / шорты -->
+    <g class="legs">
+      <rect x="29" y="86" width="12" height="38" fill="${pants}"/>
+      <rect x="44" y="86" width="12" height="38" fill="${pants}"/>
+      <rect x="29" y="88" width="3" height="33" fill="#ffffff" opacity=".14"/>
+      <rect x="44" y="88" width="3" height="33" fill="#ffffff" opacity=".14"/>
+      <rect x="38" y="87" width="3" height="35" fill="#000000" opacity=".12"/>
+      <rect x="27" y="123" width="16" height="10" fill="#514b4c"/>
+      <rect x="43" y="123" width="16" height="10" fill="#514b4c"/>
+      <rect x="29" y="124" width="10" height="3" fill="#82716b"/>
+      <rect x="45" y="124" width="10" height="3" fill="#82716b"/>
+    </g>
+
+    ${hat}
   </svg>`;
 }
+
 
 /* Фон и деревья */
 function landscape(season){
